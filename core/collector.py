@@ -10,18 +10,28 @@ import hashlib
 import json
 import re
 import sys
+import time
 import unicodedata
 import urllib.request
+from urllib.parse import urljoin
 from datetime import datetime, timezone
 from html import unescape
 from pathlib import Path
 import xml.etree.ElementTree as ET
 
 import feedparser
+from bs4 import BeautifulSoup
 
 ROOT = Path(__file__).resolve().parent.parent
 USER_AGENT = "Mozilla/5.0 (compatible; DiarioAgregador/1.0)"
 TIMEOUT = 25
+MIN_BODY_CHARS = 800      # si el feed trae menos texto, se busca la nota completa
+MAX_NEW_FETCHES = 40      # tope de páginas a descargar por ejecución
+MAX_TRIES = 3             # intentos de descarga por nota
+DEFAULT_SELECTORS = [".entry-content", "[itemprop=articleBody]", ".post-content",
+                     ".td-post-content", "article"]
+JUNK = ["script", "style", "iframe", "noscript", "form", "button", "nav", "aside",
+        "[class*=share]", "[class*=related]", "[class*=social]"]
 
 
 def now_iso():
@@ -67,6 +77,69 @@ def find_image(entry, body_html):
     return m.group(1) if m else ""
 
 
+def content_hash(r):
+    return sha1("\x1f".join([r["title"], r["summary"], r["body"], r["image"]]))
+
+
+def extract_page(html, source, page_url):
+    """Devuelve (cuerpo_html, imagen) de la página de una nota."""
+    soup = BeautifulSoup(html, "html.parser")
+    image = ""
+    for attrs in ({"property": "og:image"}, {"name": "twitter:image"}):
+        m = soup.find("meta", attrs=attrs)
+        if m and m.get("content"):
+            image = urljoin(page_url, m["content"])
+            break
+    selectors = ([source["content_selector"]] if source.get("content_selector") else []) + DEFAULT_SELECTORS
+    node = None
+    for css in selectors:
+        cand = soup.select_one(css)
+        if cand and len(cand.get_text(strip=True)) > 200:
+            node = cand
+            break
+    body = ""
+    if node:
+        for css in JUNK + source.get("remove_selectors", []):
+            for el in node.select(css):
+                el.decompose()
+        for img in node.find_all("img"):
+            for attr in ("data-src", "data-lazy-src", "data-original"):
+                if img.get(attr):
+                    img["src"] = img[attr]
+                    break
+            if img.get("src"):
+                img["src"] = urljoin(page_url, img["src"])
+        for a in node.find_all("a"):
+            if a.get("href"):
+                a["href"] = urljoin(page_url, a["href"])
+        body = node.decode_contents()
+    return body, image
+
+
+def enrich(source, r):
+    """Descarga la nota completa y completa cuerpo e imagen. True si logró algo."""
+    try:
+        html = fetch(r["link"]).decode("utf-8", errors="replace")
+    except Exception as exc:
+        print(f"[AVISO] no se pudo leer {r['link']}: {exc}", file=sys.stderr)
+        return False
+    body, image = extract_page(html, source, r["link"])
+    if body:
+        r["body"] = body
+    if image and not r["image"]:
+        r["image"] = image
+    elif image and body:
+        r["image"] = image
+    r["hash"] = content_hash(r)
+    return bool(body or image)
+
+
+def wants_fetch(source, r):
+    if not source.get("fetch_full") or not r["link"]:
+        return False
+    return len(strip_tags(r["body"])) < MIN_BODY_CHARS or not r["image"]
+
+
 def build_record(source, entry):
     guid = entry.get("id") or entry.get("link") or ""
     title = strip_tags(entry.get("title", ""))
@@ -94,9 +167,8 @@ def build_record(source, entry):
         "published": entry_date(entry, "published") or entry_date(entry, "updated"),
         "updated": entry_date(entry, "updated"),
     }
-    record["hash"] = sha1(
-        "\x1f".join([record["title"], record["summary"], record["body"], record["image"]])
-    )
+    record["feed_hash"] = content_hash(record)
+    record["hash"] = record["feed_hash"]
     return record
 
 
@@ -133,7 +205,8 @@ def main():
         index = json.loads(index_file.read_text(encoding="utf-8"))
 
     sources = json.loads(Path(args.sources).read_text(encoding="utf-8"))["sources"]
-    stats = {"new": 0, "modified": 0, "duplicates": 0, "errors": 0}
+    stats = {"new": 0, "modified": 0, "enriched": 0, "duplicates": 0, "errors": 0}
+    fetched = 0
 
     for source in sources:
         if not source.get("enabled", True):
@@ -151,23 +224,43 @@ def main():
                 continue
             known = index["articles"].get(r["id"])
             ts = now_iso()
+            wants = wants_fetch(source, r)
 
             if known:
-                if known["hash"] == r["hash"]:
+                changed = known["hash"] != r["feed_hash"]
+                retry = (wants and not known.get("enriched")
+                         and known.get("tries", 0) < MAX_TRIES and fetched < MAX_NEW_FETCHES)
+                if not changed and not retry:
                     continue
-                r["revision"] = known["revision"] + 1
+                tries, enriched = known.get("tries", 0), known.get("enriched", False)
+                if wants:
+                    fetched += 1
+                    tries += 1
+                    time.sleep(0.5)
+                    enriched = enrich(source, r) or enriched
+                r["revision"] = known["revision"] + (1 if changed else 0)
                 r["first_seen"] = known["first_seen"]
                 r["last_modified"] = ts
-                path = out / known["path"]
-                write_xml(path, r)
-                known.update(hash=r["hash"], revision=r["revision"])
-                stats["modified"] += 1
+                write_xml(out / known["path"], r)
+                known.update(hash=r["feed_hash"], revision=r["revision"],
+                             enriched=enriched, tries=tries)
+                if changed:
+                    stats["modified"] += 1
+                else:
+                    stats["enriched"] += 1
                 continue
 
             dup = sha1(norm_title(r["title"]))
             if dup in index["dups"]:
                 stats["duplicates"] += 1
                 continue
+
+            enriched, tries = False, 0
+            if wants and fetched < MAX_NEW_FETCHES:
+                fetched += 1
+                tries = 1
+                time.sleep(0.5)
+                enriched = enrich(source, r)
 
             r["revision"] = 1
             r["first_seen"] = ts
@@ -176,7 +269,8 @@ def main():
             rel = f"articles/{stamp[0]}/{stamp[1]}/{r['id']}.xml"
             write_xml(out / rel, r)
             index["articles"][r["id"]] = {
-                "path": rel, "hash": r["hash"], "revision": 1, "first_seen": ts,
+                "path": rel, "hash": r["feed_hash"], "revision": 1, "first_seen": ts,
+                "enriched": enriched, "tries": tries,
             }
             index["dups"][dup] = r["id"]
             stats["new"] += 1
