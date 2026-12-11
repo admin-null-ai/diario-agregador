@@ -139,16 +139,23 @@ def load_articles(content_dir, site, blocked_hosts, tz):
         dt = parse_dt(g("published"), tz) or parse_dt(g("first_seen"), tz)
         if not dt:
             continue
-        cats = [c.text.strip() for c in root.findall("categories/category") if c.text and c.text.strip()]
+        ignore = set(site.get("ignore_categories", []))
+        cats = [c.text.strip() for c in root.findall("categories/category")
+                if c.text and c.text.strip() and c.text.strip() not in ignore]
         category = cats[0] if cats else "General"
         image = g("image")
         art_id = root.get("id")
         slug = f"{slugify(g('title'))}-{art_id[:8]}"
+        body_html = clean_body(root.findtext("body") or "", blocked_hosts, image)
+        plain = lambda h: re.sub(r"[^a-z0-9]+", "", slugify(re.sub(r"<[^>]+>", " ", h), 400))
+        lead_key = plain(g("summary").rstrip("…. "))[:60]
+        show_lead = not (lead_key and plain(body_html).startswith(lead_key))
         articles.append({
             "id": art_id,
+            "show_lead": show_lead,
             "title": g("title"),
             "summary": g("summary"),
-            "body": clean_body(root.findtext("body") or "", blocked_hosts, image),
+            "body": body_html,
             "image": image,
             "category": category,
             "category_url": f"/categoria/{slugify(category)}/",
