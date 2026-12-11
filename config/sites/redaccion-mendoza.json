@@ -1,0 +1,8 @@
+{
+  "id": "redaccion-mendoza",
+  "name": "Redacción Mendoza",
+  "domain": "",
+  "sources": ["fuente-01", "fuente-02"],
+  "theme": "minimal",
+  "categories": []
+}
