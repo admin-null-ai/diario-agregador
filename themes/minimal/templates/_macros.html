@@ -1,0 +1,11 @@
+{% macro card(a, big=false) %}
+<article class="card{% if big %} big{% endif %}">
+  {% if a.image %}<a class="thumb" href="{{ base }}{{ a.url }}"><img src="{{ a.image }}" alt="" loading="lazy"></a>{% endif %}
+  <div class="card-body">
+    <a class="cat" href="{{ base }}{{ a.category_url }}">{{ a.category }}</a>
+    <h2><a href="{{ base }}{{ a.url }}">{{ a.title }}</a></h2>
+    {% if a.summary %}<p>{{ a.summary }}</p>{% endif %}
+    <time datetime="{{ a.iso }}">{{ a.date_str }}</time>
+  </div>
+</article>
+{% endmacro %}

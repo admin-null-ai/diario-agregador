@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ site.language }}" data-base="{{ base }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% if title %}{{ title }} · {% endif %}{{ site.name }}</title>
+  <meta name="description" content="{{ description or site.description }}">
+  <meta property="og:title" content="{{ title or site.name }}">
+  <meta property="og:site_name" content="{{ site.name }}">
+  {% if og_image %}<meta property="og:image" content="{{ og_image }}">{% endif %}
+  <link rel="stylesheet" href="{{ base }}/static/style.css">
+  <style>:root{--accent:{{ site.colors.accent }};--text:{{ site.colors.text }};--bg:{{ site.colors.bg }};--muted:{{ site.colors.muted }};--line:{{ site.colors.line }}}</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap head-row">
+    <a class="brand" href="{{ base }}/">{{ site.name }}</a>
+    <form class="search-form" action="{{ base }}/buscar/" method="get" role="search">
+      <input type="search" name="q" placeholder="Buscar" aria-label="Buscar">
+    </form>
+  </div>
+  <nav class="wrap nav" aria-label="Categorías">
+    {% for c in nav %}<a href="{{ base }}{{ c.url }}">{{ c.name }}</a>{% endfor %}
+    <a href="{{ base }}/archivo/">Archivo</a>
+  </nav>
+</header>
+<main class="wrap">
+{% block content %}{% endblock %}
+</main>
+<footer class="site-footer"><div class="wrap">© {{ year }} {{ site.name }}</div></footer>
+{% block scripts %}{% endblock %}
+</body>
+</html>

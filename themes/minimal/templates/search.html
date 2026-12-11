@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Buscar</h1>
+<input id="q" class="big-search" type="search" placeholder="Escribí para buscar noticias…" autofocus>
+<div id="results" class="results"></div>
+{% endblock %}
+{% block scripts %}<script src="{{ base }}/static/search.js"></script>{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% block content %}
+{% if articles %}
+  {{ card(articles[0], true) }}
+  <div class="grid">
+    {% for a in articles[1:] %}{{ card(a) }}{% endfor %}
+  </div>
+  <p class="more"><a href="{{ base }}/archivo/">Ver archivo completo →</a></p>
+{% else %}
+  <p class="muted">Todavía no hay noticias publicadas.</p>
+{% endif %}
+{% endblock %}

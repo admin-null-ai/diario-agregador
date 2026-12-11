@@ -1,0 +1,7 @@
+{% extends "base.html" %}
+{% block content %}
+<h1 class="page-title">Archivo</h1>
+<ul class="months">
+  {% for m in months %}<li><a href="{{ base }}{{ m.url }}">{{ m.label }}</a> <span class="muted">({{ m.count }})</span></li>{% endfor %}
+</ul>
+{% endblock %}

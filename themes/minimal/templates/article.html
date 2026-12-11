@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% from "_macros.html" import card %}
+{% block content %}
+<article class="note">
+  <a class="cat" href="{{ base }}{{ a.category_url }}">{{ a.category }}</a>
+  <h1>{{ a.title }}</h1>
+  {% if a.summary %}<p class="lead">{{ a.summary }}</p>{% endif %}
+  <time datetime="{{ a.iso }}">{{ a.date_str }}</time>
+  {% if a.image %}<figure class="hero"><img src="{{ a.image }}" alt=""></figure>{% endif %}
+  <div class="body">{{ a.body|safe }}</div>
+</article>
+{% if related %}
+<section class="related">
+  <h3>Más en {{ a.category }}</h3>
+  <div class="grid">{% for r in related %}{{ card(r) }}{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}
