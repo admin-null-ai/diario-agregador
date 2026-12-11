@@ -7,7 +7,10 @@
   "timezone": "America/Argentina/Mendoza",
   "domain": "",
   "base_path": "/diario-agregador",
-  "sources": ["fuente-01", "fuente-02"],
+  "sources": [
+    "fuente-01",
+    "fuente-02"
+  ],
   "theme": "minimal",
   "colors": {
     "accent": "#b3261e",
@@ -17,5 +20,8 @@
     "line": "#e6e6e6"
   },
   "home_count": 24,
-  "nav_max": 8
+  "nav_max": 8,
+  "ignore_categories": [
+    "Títulos"
+  ]
 }
