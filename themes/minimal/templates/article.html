@@ -4,7 +4,7 @@
 <article class="note">
   <a class="cat" href="{{ base }}{{ a.category_url }}">{{ a.category }}</a>
   <h1>{{ a.title }}</h1>
-  {% if a.summary %}<p class="lead">{{ a.summary }}</p>{% endif %}
+  {% if a.summary and a.show_lead %}<p class="lead">{{ a.summary }}</p>{% endif %}
   <time datetime="{{ a.iso }}">{{ a.date_str }}</time>
   {% if a.image %}<figure class="hero"><img src="{{ a.image }}" alt=""></figure>{% endif %}
   <div class="body">{{ a.body|safe }}</div>
