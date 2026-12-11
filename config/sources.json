@@ -4,13 +4,19 @@
       "id": "fuente-01",
       "name": "News Online",
       "url": "https://newsonline.com.ar/feed",
-      "enabled": true
+      "enabled": true,
+      "fetch_full": true,
+      "content_selector": ".entry-content",
+      "remove_selectors": []
     },
     {
       "id": "fuente-02",
       "name": "Noticias Argentinas",
       "url": "https://noticiasargentinas.com/feed",
-      "enabled": true
+      "enabled": true,
+      "fetch_full": true,
+      "content_selector": "",
+      "remove_selectors": []
     }
   ]
 }
