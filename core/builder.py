@@ -1,0 +1,261 @@
+#!/usr/bin/env python3
+"""Generador de sitio estático: lee los XML de content/ y produce el HTML de un diario."""
+import argparse
+import json
+import re
+import shutil
+import unicodedata
+from collections import defaultdict
+from datetime import datetime, timezone, timedelta
+from html import escape
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import urlparse
+import xml.etree.ElementTree as ET
+
+from jinja2 import Environment, FileSystemLoader, select_autoescape
+
+try:
+    from zoneinfo import ZoneInfo
+except ImportError:  # pragma: no cover
+    ZoneInfo = None
+
+ROOT = Path(__file__).resolve().parent.parent
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio",
+         "agosto", "septiembre", "octubre", "noviembre", "diciembre"]
+DEFAULT_COLORS = {"accent": "#b3261e", "text": "#1a1a1a", "bg": "#ffffff",
+                  "muted": "#6b6b6b", "line": "#e6e6e6"}
+
+# ---------- Limpieza de HTML ----------
+ALLOWED = {"p", "br", "strong", "b", "em", "i", "u", "h2", "h3", "h4", "ul", "ol",
+           "li", "blockquote", "a", "img", "figure", "figcaption"}
+DROP_CONTENT = {"script", "style", "iframe", "noscript", "form", "object", "embed"}
+VOID = {"br", "img"}
+FOOTER_RE = re.compile(
+    r"<p>(?:(?!</p>).)*?(?:appeared first on|se publicó primero en|apareció primero en|"
+    r"La entrada .{0,200}? se publicó)(?:(?!</p>).)*?</p>", re.I | re.S)
+
+
+class Sanitizer(HTMLParser):
+    def __init__(self, blocked_hosts, hero):
+        super().__init__(convert_charrefs=True)
+        self.out, self.skip, self.a_stack = [], 0, []
+        self.blocked, self.hero, self.hero_dropped = blocked_hosts, hero, False
+
+    def handle_starttag(self, tag, attrs):
+        if tag in DROP_CONTENT:
+            self.skip += 1
+            return
+        if self.skip or tag not in ALLOWED:
+            return
+        a = dict(attrs)
+        if tag == "a":
+            href = a.get("href") or ""
+            host = urlparse(href).netloc.lower().removeprefix("www.")
+            ok = href.startswith(("http://", "https://")) and host not in self.blocked
+            self.a_stack.append(ok)
+            if ok:
+                self.out.append(f'<a href="{escape(href, True)}" rel="nofollow noopener" target="_blank">')
+        elif tag == "img":
+            src = a.get("src") or ""
+            if not src.startswith(("http://", "https://")):
+                return
+            if self.hero and src == self.hero and not self.hero_dropped:
+                self.hero_dropped = True
+                return
+            self.out.append(f'<img src="{escape(src, True)}" alt="{escape(a.get("alt") or "", True)}" loading="lazy">')
+        elif tag == "br":
+            self.out.append("<br>")
+        else:
+            self.out.append(f"<{tag}>")
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+
+    def handle_endtag(self, tag):
+        if tag in DROP_CONTENT:
+            self.skip = max(0, self.skip - 1)
+            return
+        if self.skip or tag not in ALLOWED or tag in VOID:
+            return
+        if tag == "a":
+            if self.a_stack and self.a_stack.pop():
+                self.out.append("</a>")
+            return
+        self.out.append(f"</{tag}>")
+
+    def handle_data(self, data):
+        if not self.skip:
+            self.out.append(escape(data))
+
+
+def clean_body(html, blocked_hosts, hero):
+    s = Sanitizer(blocked_hosts, hero)
+    s.feed(html or "")
+    s.close()
+    out = "".join(s.out)
+    out = FOOTER_RE.sub("", out)
+    out = re.sub(r"<(p|figure|li|blockquote)>\s*</\1>", "", out)
+    return out.strip()
+
+
+# ---------- Utilidades ----------
+def slugify(text, limit=70):
+    t = unicodedata.normalize("NFKD", text.lower())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    t = re.sub(r"[^a-z0-9]+", "-", t).strip("-")
+    return t[:limit].strip("-") or "nota"
+
+
+def get_tz(name):
+    try:
+        return ZoneInfo(name)
+    except Exception:
+        return timezone(timedelta(hours=-3))
+
+
+def parse_dt(value, tz):
+    try:
+        return datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc).astimezone(tz)
+    except Exception:
+        return None
+
+
+def date_str(dt):
+    return f"{dt.day} de {MESES[dt.month - 1]} de {dt.year}"
+
+
+def load_articles(content_dir, site, blocked_hosts, tz):
+    allowed = set(site["sources"])
+    articles = []
+    for path in sorted((content_dir / "articles").rglob("*.xml")):
+        try:
+            root = ET.parse(path).getroot()
+        except ET.ParseError:
+            continue
+        g = lambda k: (root.findtext(k) or "").strip()
+        if g("source") not in allowed:
+            continue
+        dt = parse_dt(g("published"), tz) or parse_dt(g("first_seen"), tz)
+        if not dt:
+            continue
+        cats = [c.text.strip() for c in root.findall("categories/category") if c.text and c.text.strip()]
+        category = cats[0] if cats else "General"
+        image = g("image")
+        art_id = root.get("id")
+        slug = f"{slugify(g('title'))}-{art_id[:8]}"
+        articles.append({
+            "id": art_id,
+            "title": g("title"),
+            "summary": g("summary"),
+            "body": clean_body(root.findtext("body") or "", blocked_hosts, image),
+            "image": image,
+            "category": category,
+            "category_url": f"/categoria/{slugify(category)}/",
+            "categories": cats,
+            "dt": dt,
+            "iso": dt.isoformat(),
+            "date_str": date_str(dt),
+            "url": f"/nota/{slug}/",
+        })
+    articles.sort(key=lambda a: a["dt"], reverse=True)
+    return articles
+
+
+def write(path, text):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(text, encoding="utf-8")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--site", required=True)
+    ap.add_argument("--config", default=str(ROOT / "config"))
+    ap.add_argument("--content", default=str(ROOT / "content"))
+    ap.add_argument("--out", default=None)
+    args = ap.parse_args()
+
+    cfg = Path(args.config)
+    site = json.loads((cfg / "sites" / f"{args.site}.json").read_text(encoding="utf-8"))
+    site["colors"] = {**DEFAULT_COLORS, **site.get("colors", {})}
+    sources = json.loads((cfg / "sources.json").read_text(encoding="utf-8"))["sources"]
+    blocked = {urlparse(s["url"]).netloc.lower().removeprefix("www.") for s in sources}
+    tz = get_tz(site.get("timezone", "America/Argentina/Mendoza"))
+    base = site.get("base_path", "").rstrip("/")
+
+    out = Path(args.out) if args.out else ROOT / "dist" / site["id"]
+    if out.exists():
+        shutil.rmtree(out)
+    out.mkdir(parents=True)
+
+    articles = load_articles(Path(args.content), site, blocked, tz)
+
+    by_cat = defaultdict(list)
+    by_month = defaultdict(list)
+    for a in articles:
+        by_cat[a["category"]].append(a)
+        by_month[(a["dt"].year, a["dt"].month)].append(a)
+    cats_sorted = sorted(by_cat, key=lambda c: -len(by_cat[c]))
+    nav = [{"name": c, "url": f"/categoria/{slugify(c)}/"} for c in cats_sorted[: site.get("nav_max", 8)]]
+
+    theme_dir = ROOT / "themes" / site.get("theme", "minimal")
+    env = Environment(loader=FileSystemLoader(theme_dir / "templates"),
+                      autoescape=select_autoescape(["html"]))
+    env.globals.update(site=site, base=base, nav=nav, year=datetime.now(tz).year)
+
+    def render(rel, template, **ctx):
+        write(out / rel / "index.html" if rel else out / "index.html",
+              env.get_template(template).render(**ctx))
+
+    # Portada
+    home_n = site.get("home_count", 24)
+    render("", "index.html", articles=articles[:home_n])
+
+    # Notas
+    for a in articles:
+        related = [x for x in by_cat[a["category"]] if x["id"] != a["id"]][:4]
+        render(a["url"].strip("/"), "article.html", a=a, related=related,
+               title=a["title"], description=a["summary"], og_image=a["image"])
+
+    # Categorías
+    for c in cats_sorted:
+        render(f"categoria/{slugify(c)}", "list.html", heading=c,
+               articles=by_cat[c][:100], title=c)
+
+    # Archivo
+    months = [{"label": f"{MESES[m - 1].capitalize()} {y}", "url": f"/archivo/{y}-{m:02d}/",
+               "count": len(by_month[(y, m)])} for (y, m) in sorted(by_month, reverse=True)]
+    render("archivo", "archive.html", months=months, title="Archivo")
+    for (y, m), items in by_month.items():
+        render(f"archivo/{y}-{m:02d}", "list.html",
+               heading=f"{MESES[m - 1].capitalize()} {y}", articles=items,
+               title=f"Archivo {MESES[m - 1]} {y}")
+
+    # Buscador
+    render("buscar", "search.html", title="Buscar")
+    index = [{"t": a["title"], "s": a["summary"], "c": a["category"], "u": a["url"],
+              "d": a["date_str"], "i": a["image"]} for a in articles]
+    write(out / "search.json", json.dumps(index, ensure_ascii=False, separators=(",", ":")))
+
+    # 404, estáticos, dominio, sitemap
+    write(out / "404.html", env.get_template("404.html").render(title="No encontrado"))
+    shutil.copytree(theme_dir / "static", out / "static")
+    domain = site.get("domain", "").strip()
+    robots = "User-agent: *\nAllow: /\n"
+    if domain:
+        write(out / "CNAME", domain + "\n")
+        urls = ["/"] + [a["url"] for a in articles] + [m["url"] for m in months]
+        urls += [f"/categoria/{slugify(c)}/" for c in cats_sorted]
+        sm = "".join(f"<url><loc>https://{domain}{u}</loc></url>" for u in urls)
+        write(out / "sitemap.xml",
+              '<?xml version="1.0" encoding="UTF-8"?>'
+              f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
+        robots += f"Sitemap: https://{domain}/sitemap.xml\n"
+    write(out / "robots.txt", robots)
+    write(out / ".nojekyll", "")
+
+    print(f"{site['name']}: {len(articles)} notas, {len(cats_sorted)} categorías -> {out}")
+
+
+if __name__ == "__main__":
+    main()

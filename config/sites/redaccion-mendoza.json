@@ -1,8 +1,21 @@
 {
   "id": "redaccion-mendoza",
   "name": "Redacción Mendoza",
+  "tagline": "Noticias de Mendoza y el país",
+  "description": "Últimas noticias de Mendoza, Argentina y el mundo.",
+  "language": "es",
+  "timezone": "America/Argentina/Mendoza",
   "domain": "",
+  "base_path": "/diario-agregador",
   "sources": ["fuente-01", "fuente-02"],
   "theme": "minimal",
-  "categories": []
+  "colors": {
+    "accent": "#b3261e",
+    "text": "#1a1a1a",
+    "bg": "#ffffff",
+    "muted": "#6b6b6b",
+    "line": "#e6e6e6"
+  },
+  "home_count": 24,
+  "nav_max": 8
 }
