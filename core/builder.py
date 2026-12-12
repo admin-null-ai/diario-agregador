@@ -37,8 +37,9 @@ FOOTER_RE = re.compile(
 
 
 class Sanitizer(HTMLParser):
-    def __init__(self, blocked_hosts, hero):
+    def __init__(self, blocked_hosts, hero, strip_links=False):
         super().__init__(convert_charrefs=True)
+        self.strip_links = strip_links
         self.out, self.skip, self.a_stack = [], 0, []
         self.blocked, self.hero, self.hero_dropped = blocked_hosts, hero, False
 
@@ -50,6 +51,9 @@ class Sanitizer(HTMLParser):
             return
         a = dict(attrs)
         if tag == "a":
+            if self.strip_links:
+                self.a_stack.append(False)
+                return
             href = a.get("href") or ""
             host = urlparse(href).netloc.lower().removeprefix("www.")
             ok = href.startswith(("http://", "https://")) and host not in self.blocked
@@ -89,12 +93,31 @@ class Sanitizer(HTMLParser):
             self.out.append(escape(data))
 
 
-def clean_body(html, blocked_hosts, hero):
-    s = Sanitizer(blocked_hosts, hero)
+CREDIT_PREFIX_RE = re.compile(r"Fuentes?:\s*[^<–—\n]{0,80}[–—-]\s*https?://[^\s<]+\s*", re.I)
+CREDIT_TRAIL_RE = re.compile(r"(?<=>)(?:<br>|\s)*(?:<a [^>]*>)?Fuentes?(?:</a>)?\s*:?\s*$", re.I)
+
+
+def drop_credit(html):
+    """Quita líneas de crédito tipo 'Fuente: ...' o un 'Fuente' suelto al final."""
+    def repl(m):
+        plain = re.sub(r"<[^>]+>", "", m.group(1)).strip()
+        if re.match(r"^fuentes?\b\s*[:\-–—]?", plain, re.I) and len(plain) < 160:
+            return ""
+        return m.group(0)
+    html = CREDIT_PREFIX_RE.sub("", html)
+    html = re.sub(r"<p>(.*?)</p>", repl, html, flags=re.S)
+    html = CREDIT_TRAIL_RE.sub("", html)
+    return html
+
+
+def clean_body(html, blocked_hosts, hero, strip_links=False, remove_credit=False):
+    s = Sanitizer(blocked_hosts, hero, strip_links)
     s.feed(html or "")
     s.close()
     out = "".join(s.out)
     out = FOOTER_RE.sub("", out)
+    if remove_credit:
+        out = drop_credit(out)
     out = re.sub(r"<(p|figure|li|blockquote)>\s*</\1>", "", out)
     return out.strip()
 
@@ -146,15 +169,20 @@ def load_articles(content_dir, site, blocked_hosts, tz):
         image = g("image")
         art_id = root.get("id")
         slug = f"{slugify(g('title'))}-{art_id[:8]}"
-        body_html = clean_body(root.findtext("body") or "", blocked_hosts, image)
+        body_html = clean_body(root.findtext("body") or "", blocked_hosts, image,
+                               site.get("strip_body_links", False),
+                               site.get("remove_source_credit", False))
+        summary = g("summary")
+        if site.get("remove_source_credit", False):
+            summary = CREDIT_PREFIX_RE.sub("", summary).strip()
         plain = lambda h: re.sub(r"[^a-z0-9]+", "", slugify(re.sub(r"<[^>]+>", " ", h), 400))
-        lead_key = plain(g("summary").rstrip("…. "))[:60]
+        lead_key = plain(summary.rstrip("…. "))[:60]
         show_lead = not (lead_key and plain(body_html).startswith(lead_key))
         articles.append({
             "id": art_id,
             "show_lead": show_lead,
             "title": g("title"),
-            "summary": g("summary"),
+            "summary": summary,
             "body": body_html,
             "image": image,
             "category": category,
