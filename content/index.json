@@ -40,6 +40,14 @@
    "revision": 1,
    "tries": 1
   },
+  "4940c381da212757": {
+   "enriched": true,
+   "first_seen": "2026-12-12T03:02:43Z",
+   "hash": "00280be7293c6fff64c8998bb1f632a47a9e4744",
+   "path": "articles/2026/12/4940c381da212757.xml",
+   "revision": 1,
+   "tries": 1
+  },
   "4b4388d936c57284": {
    "enriched": true,
    "first_seen": "2026-12-11T22:15:46Z",
@@ -69,6 +77,22 @@
    "first_seen": "2026-12-11T22:15:46Z",
    "hash": "84afba14d6c3c2335bedef4215fd73db706ce8fb",
    "path": "articles/2026/12/7bdb8dfe820bcccb.xml",
+   "revision": 1,
+   "tries": 1
+  },
+  "7c0870ffd2236e98": {
+   "enriched": true,
+   "first_seen": "2026-12-12T03:02:40Z",
+   "hash": "6b5c51a42b4632c1cd89c17d90d86c638919ca9b",
+   "path": "articles/2026/12/7c0870ffd2236e98.xml",
+   "revision": 1,
+   "tries": 1
+  },
+  "97556176effa6c2f": {
+   "enriched": true,
+   "first_seen": "2026-12-12T03:02:42Z",
+   "hash": "c1dd93e2427624dfa998bb997600515f4acc986d",
+   "path": "articles/2026/12/97556176effa6c2f.xml",
    "revision": 1,
    "tries": 1
   },
@@ -143,8 +167,10 @@
   "3de102335e860b52a6ab76b2d521bc20049ea00c": "caf731970f08b0f4",
   "4e4ce9b7d5352bf24f748536cc14b5abb6e4c685": "7bdb8dfe820bcccb",
   "5198d21eb16f7a5b5f2e99e422f06adeb817be1d": "77557fea08409081",
+  "5472b441a13ceaa61c3d09cbed29647eb3f8bdbb": "4940c381da212757",
   "646dd1c5cb65ccd4af3cff38295489aa0acfb2f5": "cf2bfac094d91387",
   "711c47b3fa3999facfa9f59adf911fb17c6ab5fa": "cf782e2f11e0dde8",
+  "97b61b18f0f1ee048dc6ce48013c9ae536c546f9": "97556176effa6c2f",
   "adde2302070a5f785eae7e031316a50367a94038": "11e777837fc29393",
   "bee34d7e06c224736fc3b3fd552362272705127b": "66071d1c4e2eca84",
   "c64612bd01d027a191d88ec0ee5374f0602e319e": "9f90469e3b8840c6",
@@ -152,6 +178,7 @@
   "da96316ab393d6d642c66c6207e1828cd8b67193": "01823695fb360613",
   "dd021aa1b1de2542127216238ab9ab89e1433a14": "fa7652a4be73dc35",
   "e7fc197bc8758c0720b8da2ee273d1f12300e07d": "99604c7f3d13e40e",
-  "fb4152c34d402a819a2e5972fb8a69298944f76e": "ff2929222cf7a9f9"
+  "fb4152c34d402a819a2e5972fb8a69298944f76e": "ff2929222cf7a9f9",
+  "fc9417c8a5875115ee0d1c02f912104fe12c3c5a": "7c0870ffd2236e98"
  }
 }
