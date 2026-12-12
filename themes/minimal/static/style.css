@@ -41,3 +41,6 @@ time{font:.8rem system-ui,sans-serif;color:var(--muted)}
 .muted{color:var(--muted)}
 .site-footer{border-top:1px solid var(--line);padding:20px 0;color:var(--muted);font:.85rem system-ui,sans-serif}
 @media(max-width:520px){.search-form input{width:120px}.note h1{font-size:1.7rem}}
+.body h2,.body h3,.body h4{line-height:1.25;margin:1.5em 0 .5em}
+.body ul,.body ol{margin:0 0 1.1em;padding-left:1.4em}
+.body li{margin-bottom:.4em}
