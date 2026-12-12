@@ -1,5 +1,13 @@
 {
  "articles": {
+  "004059746f1689bd": {
+   "enriched": true,
+   "first_seen": "2026-12-12T15:52:30Z",
+   "hash": "f185171fbfeaae8d5804cf65e55d26a4feb5c0d5",
+   "path": "articles/2026/12/004059746f1689bd.xml",
+   "revision": 1,
+   "tries": 1
+  },
   "0143fa1894f02dce": {
    "enriched": true,
    "first_seen": "2026-12-12T14:43:54Z",
@@ -348,6 +356,7 @@
   "b1cd3e744cb28425144b5f28f4dabaf915447176": "909aaaa077447108",
   "bee34d7e06c224736fc3b3fd552362272705127b": "66071d1c4e2eca84",
   "c28420f39b7d9d11fbdca7d3f6ae520761a30dba": "f1ace22a12b8a6f0",
+  "c5c27b465c62fe84e6b2e92af60d1d833becd9d2": "004059746f1689bd",
   "c64612bd01d027a191d88ec0ee5374f0602e319e": "9f90469e3b8840c6",
   "cc691dbcf50853091dd052a50ac1eaf0669ba7b7": "4b4388d936c57284",
   "cca2de85c5b93c31866240b79ff215c760c53bd2": "8fdcfac65d7812e2",
