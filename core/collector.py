@@ -28,6 +28,7 @@ TIMEOUT = 25
 MIN_BODY_CHARS = 800      # si el feed trae menos texto, se busca la nota completa
 MAX_NEW_FETCHES = 40      # tope de páginas a descargar por ejecución
 MAX_TRIES = 3             # intentos de descarga por nota
+ENRICH_VERSION = 2        # subir este número fuerza a re-procesar notas ya guardadas
 DEFAULT_SELECTORS = [".entry-content", "[itemprop=articleBody]", ".post-content",
                      ".td-post-content", "article"]
 JUNK = ["script", "style", "iframe", "noscript", "form", "button", "nav", "aside",
@@ -81,15 +82,74 @@ def content_hash(r):
     return sha1("\x1f".join([r["title"], r["summary"], r["body"], r["image"]]))
 
 
-def extract_page(html, source, page_url):
-    """Devuelve (cuerpo_html, imagen) de la página de una nota."""
-    soup = BeautifulSoup(html, "html.parser")
-    image = ""
+def _img_url(el, page_url):
+    if not el:
+        return ""
+    for attr in ("data-src", "data-lazy-src", "data-original", "src"):
+        v = el.get(attr)
+        if v and not v.startswith("data:"):
+            return urljoin(page_url, v)
+    return ""
+
+
+def _jsonld_image(soup, page_url):
+    def walk(o):
+        if isinstance(o, dict):
+            img = o.get("image")
+            if isinstance(img, str) and img:
+                return img
+            if isinstance(img, list) and img:
+                first = img[0]
+                return first if isinstance(first, str) else (first or {}).get("url", "")
+            if isinstance(img, dict) and img.get("url"):
+                return img["url"]
+            for v in o.values():
+                r = walk(v)
+                if r:
+                    return r
+        elif isinstance(o, list):
+            for v in o:
+                r = walk(v)
+                if r:
+                    return r
+        return ""
+    for tag in soup.find_all("script", type="application/ld+json"):
+        try:
+            found = walk(json.loads(tag.string or ""))
+        except Exception:
+            continue
+        if found:
+            return urljoin(page_url, found)
+    return ""
+
+
+def find_page_image(soup, node, source, page_url):
+    """Busca la imagen principal: metas, JSON-LD, imagen destacada y, al final, la primera del cuerpo."""
     for attrs in ({"property": "og:image"}, {"name": "twitter:image"}):
         m = soup.find("meta", attrs=attrs)
         if m and m.get("content"):
-            image = urljoin(page_url, m["content"])
-            break
+            return urljoin(page_url, m["content"])
+    link = soup.find("link", rel="image_src")
+    if link and link.get("href"):
+        return urljoin(page_url, link["href"])
+    found = _jsonld_image(soup, page_url)
+    if found:
+        return found
+    css_list = ([source["image_selector"]] if source.get("image_selector") else []) + [
+        "img.wp-post-image", ".single-featured-image img", ".featured-area img",
+        ".post-thumbnail img"]
+    for css in css_list:
+        found = _img_url(soup.select_one(css), page_url)
+        if found:
+            return found
+    if node:
+        return _img_url(node.find("img"), page_url)
+    return ""
+
+
+def extract_page(html, source, page_url):
+    """Devuelve (cuerpo_html, imagen) de la página de una nota."""
+    soup = BeautifulSoup(html, "html.parser")
     selectors = ([source["content_selector"]] if source.get("content_selector") else []) + DEFAULT_SELECTORS
     node = None
     for css in selectors:
@@ -97,18 +157,16 @@ def extract_page(html, source, page_url):
         if cand and len(cand.get_text(strip=True)) > 200:
             node = cand
             break
+    image = find_page_image(soup, node, source, page_url)
     body = ""
     if node:
         for css in JUNK + source.get("remove_selectors", []):
             for el in node.select(css):
                 el.decompose()
         for img in node.find_all("img"):
-            for attr in ("data-src", "data-lazy-src", "data-original"):
-                if img.get(attr):
-                    img["src"] = img[attr]
-                    break
-            if img.get("src"):
-                img["src"] = urljoin(page_url, img["src"])
+            url = _img_url(img, page_url)
+            if url:
+                img["src"] = url
         for a in node.find_all("a"):
             if a.get("href"):
                 a["href"] = urljoin(page_url, a["href"])
@@ -228,11 +286,15 @@ def main():
 
             if known:
                 changed = known["hash"] != r["feed_hash"]
-                retry = (wants and not known.get("enriched")
-                         and known.get("tries", 0) < MAX_TRIES and fetched < MAX_NEW_FETCHES)
+                outdated = known.get("ev", 1) < ENRICH_VERSION
+                retry = (wants and (not known.get("enriched") or outdated)
+                         and (known.get("tries", 0) < MAX_TRIES or outdated)
+                         and fetched < MAX_NEW_FETCHES)
                 if not changed and not retry:
                     continue
                 tries, enriched = known.get("tries", 0), known.get("enriched", False)
+                if outdated:
+                    tries = 0
                 if wants:
                     fetched += 1
                     tries += 1
@@ -243,7 +305,7 @@ def main():
                 r["last_modified"] = ts
                 write_xml(out / known["path"], r)
                 known.update(hash=r["feed_hash"], revision=r["revision"],
-                             enriched=enriched, tries=tries)
+                             enriched=enriched, tries=tries, ev=ENRICH_VERSION)
                 if changed:
                     stats["modified"] += 1
                 else:
@@ -270,7 +332,7 @@ def main():
             write_xml(out / rel, r)
             index["articles"][r["id"]] = {
                 "path": rel, "hash": r["feed_hash"], "revision": 1, "first_seen": ts,
-                "enriched": enriched, "tries": tries,
+                "enriched": enriched, "tries": tries, "ev": ENRICH_VERSION,
             }
             index["dups"][dup] = r["id"]
             stats["new"] += 1
