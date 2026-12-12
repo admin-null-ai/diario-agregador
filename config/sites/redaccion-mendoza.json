@@ -23,5 +23,7 @@
   "nav_max": 8,
   "ignore_categories": [
     "Títulos"
-  ]
+  ],
+  "strip_body_links": true,
+  "remove_source_credit": true
 }
