@@ -12,7 +12,7 @@
     {
       "id": "fuente-02",
       "name": "Noticias Argentinas",
-      "url": "https://noticiasargentinas.com/feed",
+      "url": "https://noticiasargentinas.com/rss.xml",
       "enabled": true,
       "fetch_full": true,
       "content_selector": "",
