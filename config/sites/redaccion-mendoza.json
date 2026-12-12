@@ -7,10 +7,7 @@
   "timezone": "America/Argentina/Mendoza",
 "domain": "redaccionmendoza.com.ar",
 "base_path": "",
-  "sources": [
-    "fuente-01",
-    "fuente-02"
-  ],
+  "sources": ["fuente-01", "fuente-02", "fuente-03"],
   "theme": "minimal",
   "colors": {
     "accent": "#b3261e",
