@@ -12,10 +12,19 @@
     {
       "id": "fuente-02",
       "name": "Noticias Argentinas",
-      "url": "https://noticiasargentinas.com/rss.xml",
+      "url": "https://noticiasargentinas.com/feed",
       "enabled": true,
       "fetch_full": true,
       "content_selector": "",
+      "remove_selectors": []
+    },
+    {
+      "id": "fuente-03",
+      "name": "Redacción 12 (Blogger)",
+      "url": "https://redaccionbsas9.blogspot.com/feeds/posts/default",
+      "enabled": true,
+      "fetch_full": true,
+      "content_selector": ".post-body",
       "remove_selectors": []
     }
   ]
