@@ -5,8 +5,8 @@
   "description": "Últimas noticias de Mendoza, Argentina y el mundo.",
   "language": "es",
   "timezone": "America/Argentina/Mendoza",
-  "domain": "",
-  "base_path": "/diario-agregador",
+"domain": "redaccionmendoza.com.ar",
+"base_path": "",
   "sources": [
     "fuente-01",
     "fuente-02"
