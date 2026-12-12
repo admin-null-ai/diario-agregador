@@ -1,5 +1,13 @@
 {
  "articles": {
+  "0143fa1894f02dce": {
+   "enriched": true,
+   "first_seen": "2026-12-12T14:43:54Z",
+   "hash": "fe049a666ec585f5b765de297306803ceebe7621",
+   "path": "articles/2026/12/0143fa1894f02dce.xml",
+   "revision": 1,
+   "tries": 1
+  },
   "01823695fb360613": {
    "enriched": true,
    "first_seen": "2026-12-12T01:09:30Z",
@@ -120,6 +128,14 @@
    "revision": 1,
    "tries": 1
   },
+  "6bebed543a3235b9": {
+   "enriched": true,
+   "first_seen": "2026-12-12T14:43:55Z",
+   "hash": "7d22c0156d03fa6cd0d412ea0ca98a009dd69231",
+   "path": "articles/2026/12/6bebed543a3235b9.xml",
+   "revision": 1,
+   "tries": 1
+  },
   "72544fafe14dc732": {
    "enriched": true,
    "first_seen": "2026-12-12T11:58:08Z",
@@ -173,6 +189,14 @@
    "first_seen": "2026-12-12T06:22:08Z",
    "hash": "2461833bbdfb3fa5fe1d6a4cb7825c9220222fbb",
    "path": "articles/2026/12/862b84a56a9cf991.xml",
+   "revision": 1,
+   "tries": 1
+  },
+  "888941773e3f040b": {
+   "enriched": true,
+   "first_seen": "2026-12-12T14:43:52Z",
+   "hash": "9986f5f656213e653c99e1dfde766dc3950b56d3",
+   "path": "articles/2026/12/888941773e3f040b.xml",
    "revision": 1,
    "tries": 1
   },
@@ -319,6 +343,7 @@
   "7dab17eca6cf39e2fbd6dc782ef9bc530435176a": "574bb7ebac9305dd",
   "8bc1d3eee76eb668388690947119daeceeb96478": "0a4ad21d06f0e668",
   "97b61b18f0f1ee048dc6ce48013c9ae536c546f9": "97556176effa6c2f",
+  "a8a362e6569c4e14301a91e67aae75ceffadb4dd": "6bebed543a3235b9",
   "adde2302070a5f785eae7e031316a50367a94038": "11e777837fc29393",
   "b1cd3e744cb28425144b5f28f4dabaf915447176": "909aaaa077447108",
   "bee34d7e06c224736fc3b3fd552362272705127b": "66071d1c4e2eca84",
@@ -331,7 +356,9 @@
   "dd021aa1b1de2542127216238ab9ab89e1433a14": "fa7652a4be73dc35",
   "de2314655e678ca35bafdad014f7296906306769": "820604a7d153d78e",
   "e7fc197bc8758c0720b8da2ee273d1f12300e07d": "99604c7f3d13e40e",
+  "e8f2c3fb9f03af5f691fb24273ba3653641d23ae": "888941773e3f040b",
   "fb4152c34d402a819a2e5972fb8a69298944f76e": "ff2929222cf7a9f9",
+  "fba36a23dde3e2851a165e78880ecad041933678": "0143fa1894f02dce",
   "fc9417c8a5875115ee0d1c02f912104fe12c3c5a": "7c0870ffd2236e98"
  }
 }
