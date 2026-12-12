@@ -2,11 +2,13 @@
 """Generador de sitio estático: lee los XML de content/ y produce el HTML de un diario."""
 import argparse
 import json
+import mimetypes
 import re
 import shutil
 import unicodedata
 from collections import defaultdict
 from datetime import datetime, timezone, timedelta
+from email.utils import format_datetime
 from html import escape
 from html.parser import HTMLParser
 from pathlib import Path
@@ -38,6 +40,15 @@ FOOTER_RE = re.compile(
     r"La entrada .{0,200}? se publicó)(?:(?!</p>).)*?</p>", re.I | re.S)
 
 
+SIZE_RE = re.compile(r"/(?:s\d+(?:-c)?|w\d+-h\d+(?:-[a-z]+)*)/")
+
+
+def upgrade_image(url):
+    if url and ("googleusercontent.com" in url or "blogspot.com" in url):
+        return SIZE_RE.sub("/s1200/", url, count=1)
+    return url
+
+
 class Sanitizer(HTMLParser):
     def __init__(self, blocked_hosts, hero, strip_links=False):
         super().__init__(convert_charrefs=True)
@@ -67,7 +78,7 @@ class Sanitizer(HTMLParser):
             if ok:
                 self.out.append(f'<a href="{escape(href, True)}" rel="nofollow noopener" target="_blank">')
         elif tag == "img":
-            src = a.get("src") or ""
+            src = upgrade_image(a.get("src") or "")
             if not src.startswith(("http://", "https://")):
                 return
             if self.hero and src == self.hero and not self.hero_dropped:
@@ -199,7 +210,7 @@ def load_articles(content_dir, site, blocked_hosts, tz):
         cats = [c.text.strip() for c in root.findall("categories/category")
                 if c.text and c.text.strip() and c.text.strip() not in ignore]
         category = cats[0] if cats else "General"
-        image = g("image")
+        image = upgrade_image(g("image"))
         art_id = root.get("id")
         slug = f"{slugify(g('title'))}-{art_id[:8]}"
         body_html = clean_body(root.findtext("body") or "", blocked_hosts, image,
@@ -228,6 +239,37 @@ def load_articles(content_dir, site, blocked_hosts, tz):
         })
     articles.sort(key=lambda a: a["dt"], reverse=True)
     return articles
+
+
+def build_feed(site, articles, domain, limit=30):
+    """Feed RSS 2.0 con las últimas notas (texto completo en content:encoded)."""
+    def cd(s):
+        return "<![CDATA[" + (s or "").replace("]]>", "]]]]><![CDATA[>") + "]]>"
+
+    items = []
+    for a in articles[:limit]:
+        url = f"https://{domain}{a['url']}"
+        enc = ""
+        if a["image"]:
+            mime = mimetypes.guess_type(a["image"].split("?")[0])[0] or "image/jpeg"
+            enc = f'<enclosure url="{escape(a["image"], True)}" type="{mime}" length="0"/>'
+        items.append(
+            f"<item><title>{cd(a['title'])}</title><link>{url}</link>"
+            f'<guid isPermaLink="true">{url}</guid>'
+            f"<pubDate>{format_datetime(a['dt'])}</pubDate>"
+            f"<category>{cd(a['category'])}</category>"
+            f"<description>{cd(a['summary'])}</description>"
+            f"<content:encoded>{cd(a['body'])}</content:encoded>{enc}</item>")
+    now = format_datetime(datetime.now(timezone.utc))
+    return ('<?xml version="1.0" encoding="UTF-8"?>'
+            '<rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/" '
+            'xmlns:atom="http://www.w3.org/2005/Atom"><channel>'
+            f"<title>{escape(site['name'])}</title><link>https://{domain}/</link>"
+            f"<description>{escape(site.get('description', ''))}</description>"
+            f"<language>{site.get('language', 'es')}</language>"
+            f"<lastBuildDate>{now}</lastBuildDate>"
+            f'<atom:link href="https://{domain}/feed.xml" rel="self" type="application/rss+xml"/>'
+            + "".join(items) + "</channel></rss>")
 
 
 def write(path, text):
@@ -319,6 +361,7 @@ def main():
               '<?xml version="1.0" encoding="UTF-8"?>'
               f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
         robots += f"Sitemap: https://{domain}/sitemap.xml\n"
+        write(out / "feed.xml", build_feed(site, articles, domain))
     write(out / "robots.txt", robots)
     write(out / ".nojekyll", "")
 
