@@ -1,5 +1,13 @@
 {
  "articles": {
+  "01823695fb360613": {
+   "enriched": true,
+   "first_seen": "2026-12-12T01:09:30Z",
+   "hash": "b4a4e5910536f0ffe97be11510b5797f2aca7d92",
+   "path": "articles/2026/12/01823695fb360613.xml",
+   "revision": 1,
+   "tries": 1
+  },
   "11e777837fc29393": {
    "enriched": true,
    "first_seen": "2026-12-11T22:15:46Z",
@@ -141,6 +149,7 @@
   "bee34d7e06c224736fc3b3fd552362272705127b": "66071d1c4e2eca84",
   "c64612bd01d027a191d88ec0ee5374f0602e319e": "9f90469e3b8840c6",
   "cc691dbcf50853091dd052a50ac1eaf0669ba7b7": "4b4388d936c57284",
+  "da96316ab393d6d642c66c6207e1828cd8b67193": "01823695fb360613",
   "dd021aa1b1de2542127216238ab9ab89e1433a14": "fa7652a4be73dc35",
   "e7fc197bc8758c0720b8da2ee273d1f12300e07d": "99604c7f3d13e40e",
   "fb4152c34d402a819a2e5972fb8a69298944f76e": "ff2929222cf7a9f9"
