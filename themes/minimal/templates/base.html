@@ -8,6 +8,7 @@
   <meta property="og:title" content="{{ title or site.name }}">
   <meta property="og:site_name" content="{{ site.name }}">
   {% if og_image %}<meta property="og:image" content="{{ og_image }}">{% endif %}
+  {% if site.domain %}<link rel="alternate" type="application/rss+xml" title="{{ site.name }}" href="https://{{ site.domain }}/feed.xml">{% endif %}
   <link rel="stylesheet" href="{{ base }}/static/style.css">
   <style>:root{--accent:{{ site.colors.accent }};--text:{{ site.colors.text }};--bg:{{ site.colors.bg }};--muted:{{ site.colors.muted }};--line:{{ site.colors.line }}}</style>
 </head>
