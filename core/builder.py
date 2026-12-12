@@ -31,6 +31,8 @@ ALLOWED = {"p", "br", "strong", "b", "em", "i", "u", "h2", "h3", "h4", "ul", "ol
            "li", "blockquote", "a", "img", "figure", "figcaption"}
 DROP_CONTENT = {"script", "style", "iframe", "noscript", "form", "object", "embed"}
 VOID = {"br", "img"}
+BLOCK_SEP = {"div", "section", "article", "main", "header", "footer", "tr"}
+BLOCK_RE = re.compile(r"<(p|h2|h3|h4|ul|ol|blockquote|figure)>.*?</\1>", re.S)
 FOOTER_RE = re.compile(
     r"<p>(?:(?!</p>).)*?(?:appeared first on|se publicó primero en|apareció primero en|"
     r"La entrada .{0,200}? se publicó)(?:(?!</p>).)*?</p>", re.I | re.S)
@@ -46,6 +48,10 @@ class Sanitizer(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag in DROP_CONTENT:
             self.skip += 1
+            return
+        if tag in BLOCK_SEP:
+            if not self.skip:
+                self.out.append("\x00")
             return
         if self.skip or tag not in ALLOWED:
             return
@@ -80,6 +86,10 @@ class Sanitizer(HTMLParser):
         if tag in DROP_CONTENT:
             self.skip = max(0, self.skip - 1)
             return
+        if tag in BLOCK_SEP:
+            if not self.skip:
+                self.out.append("\x00")
+            return
         if self.skip or tag not in ALLOWED or tag in VOID:
             return
         if tag == "a":
@@ -110,11 +120,34 @@ def drop_credit(html):
     return html
 
 
+def paragraphize(html):
+    """Asegura párrafos: <br><br>, divs y saltos de línea dobles pasan a ser <p>."""
+    html = re.sub(r"(?:<br>\s*){2,}", "\x00", html)
+    out, pos = [], 0
+
+    def loose(text):
+        for part in re.split(r"\x00+|\n\s*\n", text):
+            if re.sub(r"<(?!img)[^>]+>|\s", "", part):  # hay texto o imagen
+                out.append(f"<p>{part.strip()}</p>")
+
+    for m in BLOCK_RE.finditer(html):
+        loose(html[pos:m.start()])
+        block = m.group(0)
+        if m.group(1) == "p":
+            block = re.sub(r"\x00+", "</p><p>", block)
+        else:
+            block = block.replace("\x00", "<br>")
+        out.append(block)
+        pos = m.end()
+    loose(html[pos:])
+    return "".join(out)
+
+
 def clean_body(html, blocked_hosts, hero, strip_links=False, remove_credit=False):
     s = Sanitizer(blocked_hosts, hero, strip_links)
     s.feed(html or "")
     s.close()
-    out = "".join(s.out)
+    out = paragraphize("".join(s.out))
     out = FOOTER_RE.sub("", out)
     if remove_credit:
         out = drop_credit(out)
