@@ -29,7 +29,7 @@ MIN_BODY_CHARS = 800      # si el feed trae menos texto, se busca la nota comple
 MAX_NEW_FETCHES = 40      # tope de páginas a descargar por ejecución
 MAX_TRIES = 3             # intentos de descarga por nota
 ENRICH_VERSION = 2        # subir este número fuerza a re-procesar notas ya guardadas
-DEFAULT_SELECTORS = [".entry-content", "[itemprop=articleBody]", ".post-content",
+DEFAULT_SELECTORS = [".entry-content", "[itemprop=articleBody]", ".post-body", ".post-content",
                      ".td-post-content", "article"]
 JUNK = ["script", "style", "iframe", "noscript", "form", "button", "nav", "aside",
         "[class*=share]", "[class*=related]", "[class*=social]"]
@@ -61,7 +61,21 @@ def entry_date(entry, key):
     return ""
 
 
+SIZE_RE = re.compile(r"/(?:s\d+(?:-c)?|w\d+-h\d+(?:-[a-z]+)*)/")
+
+
+def upgrade_image(url):
+    """Blogger/Google sirven miniaturas (s72-c, s320...): se pide una versión grande."""
+    if url and ("googleusercontent.com" in url or "blogspot.com" in url or "bp.blogspot" in url):
+        return SIZE_RE.sub("/s1200/", url, count=1)
+    return url
+
+
 def find_image(entry, body_html):
+    return upgrade_image(_find_image(entry, body_html))
+
+
+def _find_image(entry, body_html):
     for m in entry.get("media_content", []) or []:
         if m.get("url"):
             return m["url"]
@@ -195,7 +209,8 @@ def enrich(source, r):
 def wants_fetch(source, r):
     if not source.get("fetch_full") or not r["link"]:
         return False
-    return len(strip_tags(r["body"])) < MIN_BODY_CHARS or not r["image"]
+    needs_image = source.get("show_images", True) and not r["image"]
+    return len(strip_tags(r["body"])) < MIN_BODY_CHARS or needs_image
 
 
 def build_record(source, entry):
@@ -211,6 +226,9 @@ def build_record(source, entry):
         body = entry.get("summary", "")
         plain = strip_tags(body)
         summary = plain[:220].rsplit(" ", 1)[0] + ("…" if len(plain) > 220 else "")
+
+    if len(summary) > 300:  # algunos feeds (Atom) devuelven la nota entera como resumen
+        summary = summary[:220].rsplit(" ", 1)[0] + "…"
 
     record = {
         "id": sha1(f"{source['id']}|{guid}")[:16],
