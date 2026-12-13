@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 {% from "_macros.html" import card %}
 {% block content %}
-<article class="note">
+<article class="note{% if a.caps %} caps{% endif %}">
   <a class="cat" href="{{ base }}{{ a.category_url }}">{{ a.category }}</a>
   <h1>{{ a.title }}</h1>
   {% if a.summary and a.show_lead %}<p class="lead">{{ a.summary }}</p>{% endif %}

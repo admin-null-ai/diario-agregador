@@ -1,5 +1,5 @@
 {% macro card(a, big=false) %}
-<article class="card{% if big %} big{% endif %}{% if not a.image %} noimg{% endif %}">
+<article class="card{% if big %} big{% endif %}{% if not a.image %} noimg{% endif %}{% if a.caps %} caps{% endif %}">
   {% if a.image %}<a class="thumb" href="{{ base }}{{ a.url }}"><img src="{{ a.image }}" alt="" loading="lazy" referrerpolicy="no-referrer"></a>{% endif %}
   <div class="card-body">
     <a class="cat" href="{{ base }}{{ a.category_url }}">{{ a.category }}</a>
