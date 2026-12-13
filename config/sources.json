@@ -7,7 +7,9 @@
       "enabled": true,
       "fetch_full": true,
       "content_selector": ".entry-content",
-      "remove_selectors": []
+      "remove_selectors": [] , 
+      "show_images": false,
+"card_summary": false
     },
     {
       "id": "fuente-02",
