@@ -15,7 +15,7 @@
     "bg": "#ffffff",
     "muted": "#6b6b6b",
     "line": "#e6e6e6",
-    "exclude_categories": ["Deportes"],
+    "exclude_categories": ["Deportes"]
   },
   "home_count": 24,
   "nav_max": 8,
