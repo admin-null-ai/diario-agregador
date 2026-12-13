@@ -209,7 +209,8 @@ def enrich(source, r):
 def wants_fetch(source, r):
     if not source.get("fetch_full") or not r["link"]:
         return False
-    return len(strip_tags(r["body"])) < MIN_BODY_CHARS or not r["image"]
+    needs_image = source.get("show_images", True) and not r["image"]
+    return len(strip_tags(r["body"])) < MIN_BODY_CHARS or needs_image
 
 
 def build_record(source, entry):

@@ -50,9 +50,10 @@ def upgrade_image(url):
 
 
 class Sanitizer(HTMLParser):
-    def __init__(self, blocked_hosts, hero, strip_links=False):
+    def __init__(self, blocked_hosts, hero, strip_links=False, drop_images=False):
         super().__init__(convert_charrefs=True)
         self.strip_links = strip_links
+        self.drop_images = drop_images
         self.out, self.skip, self.a_stack = [], 0, []
         self.blocked, self.hero, self.hero_dropped = blocked_hosts, hero, False
 
@@ -78,13 +79,15 @@ class Sanitizer(HTMLParser):
             if ok:
                 self.out.append(f'<a href="{escape(href, True)}" rel="nofollow noopener" target="_blank">')
         elif tag == "img":
+            if self.drop_images:
+                return
             src = upgrade_image(a.get("src") or "")
             if not src.startswith(("http://", "https://")):
                 return
             if self.hero and src == self.hero and not self.hero_dropped:
                 self.hero_dropped = True
                 return
-            self.out.append(f'<img src="{escape(src, True)}" alt="{escape(a.get("alt") or "", True)}" loading="lazy">')
+            self.out.append(f'<img src="{escape(src, True)}" alt="{escape(a.get("alt") or "", True)}" loading="lazy" referrerpolicy="no-referrer">')
         elif tag == "br":
             self.out.append("<br>")
         else:
@@ -154,8 +157,9 @@ def paragraphize(html):
     return "".join(out)
 
 
-def clean_body(html, blocked_hosts, hero, strip_links=False, remove_credit=False):
-    s = Sanitizer(blocked_hosts, hero, strip_links)
+def clean_body(html, blocked_hosts, hero, strip_links=False, remove_credit=False,
+               drop_images=False):
+    s = Sanitizer(blocked_hosts, hero, strip_links, drop_images)
     s.feed(html or "")
     s.close()
     out = paragraphize("".join(s.out))
@@ -192,7 +196,8 @@ def date_str(dt):
     return f"{dt.day} de {MESES[dt.month - 1]} de {dt.year}"
 
 
-def load_articles(content_dir, site, blocked_hosts, tz):
+def load_articles(content_dir, site, blocked_hosts, tz, sources_cfg=None):
+    sources_cfg = sources_cfg or {}
     allowed = set(site["sources"])
     articles = []
     for path in sorted((content_dir / "articles").rglob("*.xml")):
@@ -210,12 +215,15 @@ def load_articles(content_dir, site, blocked_hosts, tz):
         cats = [c.text.strip() for c in root.findall("categories/category")
                 if c.text and c.text.strip() and c.text.strip() not in ignore]
         category = cats[0] if cats else "General"
-        image = upgrade_image(g("image"))
+        scfg = sources_cfg.get(g("source"), {})
+        show_images = scfg.get("show_images", True)
+        image = upgrade_image(g("image")) if show_images else ""
         art_id = root.get("id")
         slug = f"{slugify(g('title'))}-{art_id[:8]}"
         body_html = clean_body(root.findtext("body") or "", blocked_hosts, image,
                                site.get("strip_body_links", False),
-                               site.get("remove_source_credit", False))
+                               site.get("remove_source_credit", False),
+                               drop_images=not show_images)
         summary = g("summary")
         if site.get("remove_source_credit", False):
             summary = CREDIT_PREFIX_RE.sub("", summary).strip()
@@ -225,6 +233,7 @@ def load_articles(content_dir, site, blocked_hosts, tz):
         articles.append({
             "id": art_id,
             "show_lead": show_lead,
+            "card_summary": scfg.get("card_summary", True),
             "title": g("title"),
             "summary": summary,
             "body": body_html,
@@ -298,7 +307,8 @@ def main():
         shutil.rmtree(out)
     out.mkdir(parents=True)
 
-    articles = load_articles(Path(args.content), site, blocked, tz)
+    articles = load_articles(Path(args.content), site, blocked, tz,
+                             {s["id"]: s for s in sources})
 
     by_cat = defaultdict(list)
     by_month = defaultdict(list)
