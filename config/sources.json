@@ -1,16 +1,17 @@
 {
   "sources": [
     {
-      "id": "fuente-01",
-      "name": "News Online",
-      "url": "https://newsonline.com.ar/feed",
-      "enabled": true,
-      "fetch_full": true,
-      "content_selector": ".entry-content",
-      "remove_selectors": [],
-      "show_images": false,
-"card_summary": false
-    },
+  "id": "fuente-01",
+  "name": "News Online",
+  "url": "https://newsonline.com.ar/feed",
+  "enabled": true,
+  "fetch_full": true,
+  "content_selector": ".entry-content",
+  "remove_selectors": [],
+  "show_images": false,
+  "card_summary": false,
+  "uppercase_titles": true
+},
     {
       "id": "fuente-02",
       "name": "Noticias Argentinas",
@@ -31,3 +32,5 @@
     }
   ]
 }
+
+
