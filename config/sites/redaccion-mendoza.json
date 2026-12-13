@@ -25,6 +25,5 @@
     "Títulos"
   ],
   "strip_body_links": true,
-  "remove_source_credit": true,
-  "uppercase_titles": true
+  "remove_source_credit": true
 }
