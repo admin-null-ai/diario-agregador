@@ -2,19 +2,17 @@
   "sources": [
     {
       "id": "fuente-01",
-      "name": "News Online",
-      "url": "https://newsonline.com.ar/feed",
+      "name": "Noticias de Mendoza",
+      "url": "https://noticiasmendoza.com.ar/feed/",
       "enabled": true,
       "fetch_full": true,
       "content_selector": ".entry-content",
-      "remove_selectors": [] , 
-      "show_images": false,
-"card_summary": false
+      "remove_selectors": [] 
     },
     {
       "id": "fuente-02",
       "name": "Noticias Argentinas",
-      "url": "https://noticiasargentinas.com/feed",
+      "url": "https://noticiasargentinas.com/rss.xml",
       "enabled": true,
       "fetch_full": true,
       "content_selector": "",
