@@ -211,6 +211,10 @@ def load_articles(content_dir, site, blocked_hosts, tz, sources_cfg=None):
         dt = parse_dt(g("published"), tz) or parse_dt(g("first_seen"), tz)
         if not dt:
             continue
+        exclude = {slugify(c) for c in site.get("exclude_categories", [])}
+        if exclude and any(slugify(c.text) in exclude
+                           for c in root.findall("categories/category") if c.text):
+            continue  # nota de una sección excluida: no se publica
         ignore = set(site.get("ignore_categories", []))
         cats = [c.text.strip() for c in root.findall("categories/category")
                 if c.text and c.text.strip() and c.text.strip() not in ignore]
