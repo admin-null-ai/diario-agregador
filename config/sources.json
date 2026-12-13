@@ -21,9 +21,9 @@
       "remove_selectors": []
     },
      {
-      "id": "fuente-02",
-      "name": "Noticias Argentinas",
-      "url": "https://noticiasargentinas.com/atom.xml",
+      "id": "fuente-03",
+      "name": "Blogger",
+      "url": "https://redaccionbsas9.blogspot.com/feeds/posts/default",
       "enabled": true,
       "fetch_full": true,
       "content_selector": "",
