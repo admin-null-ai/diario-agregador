@@ -14,12 +14,12 @@
     "text": "#1a1a1a",
     "bg": "#ffffff",
     "muted": "#6b6b6b",
-    "line": "#e6e6e6",
-    "exclude_categories": ["Deportes"]
+    "line": "#e6e6e6"
   },
   "home_count": 24,
   "nav_max": 8,
   "ignore_categories": ["Títulos"],
+      "exclude_categories": ["Deportes"],
   "strip_body_links": true,
   "remove_source_credit": true
 }
