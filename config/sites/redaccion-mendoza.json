@@ -5,9 +5,12 @@
   "description": "Últimas noticias de Mendoza, Argentina y el mundo.",
   "language": "es",
   "timezone": "America/Argentina/Mendoza",
-"domain": "redaccionmendoza.com.ar",
-"base_path": "",
-  "sources": ["fuente-01", "fuente-02", "fuente-03"],
+  "domain": "",
+  "base_path": "/diario-agregador",
+  "sources": [
+    "fuente-01",
+    "fuente-02"
+  ],
   "theme": "minimal",
   "colors": {
     "accent": "#b3261e",
@@ -22,5 +25,6 @@
     "Títulos"
   ],
   "strip_body_links": true,
-  "remove_source_credit": true
+  "remove_source_credit": true,
+  "uppercase_titles": true
 }
