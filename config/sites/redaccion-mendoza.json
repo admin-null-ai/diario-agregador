@@ -7,6 +7,9 @@
   "timezone": "America/Argentina/Mendoza",
   "domain": "redaccionmendoza.com.ar",
   "base_path": "",
+    "category_map": {
+    "Gobernación": "Mendoza"
+  },
     "fallback_images": {
     "categories": ["Mendoza"],
     "album_url": "https://saul-hernandez31.imgbb.com/",
