@@ -30,6 +30,15 @@
       "content_selector": "",
       "remove_selectors": []
     }
+        {
+      "id": "fuente-04",
+      "name": "Prensa Gobierno de Mendoza",
+      "url": "https://prensa.mendoza.gob.ar/category/gobernacion/feed/",
+      "enabled": true,
+      "fetch_full": true,
+      "content_selector": ".entry-content",
+      "remove_selectors": []
+    }
   ]
 }
 
