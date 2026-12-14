@@ -241,6 +241,9 @@ def load_articles(content_dir, site, blocked_hosts, tz, sources_cfg=None):
         ignore = set(site.get("ignore_categories", []))
         cats = [c.text.strip() for c in root.findall("categories/category")
                 if c.text and c.text.strip() and c.text.strip() not in ignore]
+        cmap = {slugify(k): v for k, v in (site.get("category_map") or {}).items()}
+        if cmap:  # renombra/reasigna categorías (para todas las fuentes)
+            cats = list(dict.fromkeys(cmap.get(slugify(c), c) for c in cats))
         scfg = sources_cfg.get(g("source"), {})
         forced = (scfg.get("force_category") or "").strip()
         if forced:  # todas las notas de esta fuente van a una sola sección
