@@ -7,6 +7,18 @@
   "timezone": "America/Argentina/Mendoza",
   "domain": "redaccionmendoza.com.ar",
   "base_path": "",
+    "fallback_images": {
+    "categories": ["Mendoza"],
+    "album_url": "https://saul-hernandez31.imgbb.com/",
+    "urls": [
+      "https://i.ibb.co/q3rrGpjD/mendoza-ok.jpg",
+      "https://i.ibb.co/F4hgJ4PR/Mendoza-ciudad.jpg",
+      "https://i.ibb.co/JFpwQq4P/image-2026-12-14-T152300-347.jpg",
+      "https://i.ibb.co/hJrQ31Cm/Mendoza.jpg",
+      "https://i.ibb.co/RTh3rPf6/image-2026-12-14-T151902-983.jpg",
+      "https://i.ibb.co/fV7r014K/image-2026-12-14-T151710-646.jpg"
+    ]
+  },
   "sources": ["fuente-01", "fuente-02", "fuente-03"],
   "theme": "minimal",
   "colors": {
