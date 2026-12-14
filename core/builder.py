@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Generador de sitio estático: lee los XML de content/ y produce el HTML de un diario."""
 import argparse
+import hashlib
 import json
 import mimetypes
 import re
@@ -196,8 +197,30 @@ def date_str(dt):
     return f"{dt.day} de {MESES[dt.month - 1]} de {dt.year}"
 
 
+def fetch_album_images(album_url):
+    """Lee las imágenes de un perfil/álbum de imgbb (https://i.ibb.co/...)."""
+    import urllib.request
+    try:
+        req = urllib.request.Request(album_url, headers={"User-Agent": "Mozilla/5.0 (compatible; DiarioAgregador/1.0)"})
+        page = urllib.request.urlopen(req, timeout=25).read().decode("utf-8", "replace")
+    except Exception as exc:
+        print(f"[AVISO] no se pudo leer el álbum {album_url}: {exc}")
+        return []
+    urls = re.findall(r"https://i\.ibb\.co/[A-Za-z0-9]+/[^\"'\s)<>]+?\.(?:jpe?g|png|webp)", page, re.I)
+    return list(dict.fromkeys(urls))
+
+
+def pick_fallback(art_id, urls):
+    """Elección 'aleatoria' pero estable: la misma nota conserva la misma imagen en cada generación."""
+    return urls[int(hashlib.sha1(art_id.encode("utf-8")).hexdigest()[:8], 16) % len(urls)] if urls else ""
+
+
 def load_articles(content_dir, site, blocked_hosts, tz, sources_cfg=None):
     sources_cfg = sources_cfg or {}
+    fb_cfg = site.get("fallback_images") or {}
+    fb_urls = list(fb_cfg.get("urls", []))
+    if fb_cfg.get("album_url"):
+        fb_urls = list(dict.fromkeys(fetch_album_images(fb_cfg["album_url"]) + fb_urls))
     allowed = set(site["sources"])
     articles = []
     for path in sorted((content_dir / "articles").rglob("*.xml")):
@@ -223,6 +246,10 @@ def load_articles(content_dir, site, blocked_hosts, tz, sources_cfg=None):
         show_images = scfg.get("show_images", True)
         image = upgrade_image(g("image")) if show_images else ""
         art_id = root.get("id")
+        if show_images and not image and fb_urls:
+            wanted = {slugify(c) for c in fb_cfg.get("categories", [])}
+            if wanted & {slugify(c.text) for c in root.findall("categories/category") if c.text}:
+                image = pick_fallback(art_id, fb_urls)
         slug = f"{slugify(g('title'))}-{art_id[:8]}"
         body_html = clean_body(root.findtext("body") or "", blocked_hosts, image,
                                site.get("strip_body_links", False),
