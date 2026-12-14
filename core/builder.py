@@ -241,14 +241,20 @@ def load_articles(content_dir, site, blocked_hosts, tz, sources_cfg=None):
         ignore = set(site.get("ignore_categories", []))
         cats = [c.text.strip() for c in root.findall("categories/category")
                 if c.text and c.text.strip() and c.text.strip() not in ignore]
-        category = cats[0] if cats else "General"
+        cmap = {slugify(k): v for k, v in (site.get("category_map") or {}).items()}
+        if cmap:  # renombra/reasigna categorías (para todas las fuentes)
+            cats = list(dict.fromkeys(cmap.get(slugify(c), c) for c in cats))
         scfg = sources_cfg.get(g("source"), {})
+        forced = (scfg.get("force_category") or "").strip()
+        if forced:  # todas las notas de esta fuente van a una sola sección
+            cats = [forced]
+        category = cats[0] if cats else "General"
         show_images = scfg.get("show_images", True)
         image = upgrade_image(g("image")) if show_images else ""
         art_id = root.get("id")
         if not image and fb_urls:
             wanted = {slugify(c) for c in fb_cfg.get("categories", [])}
-            if wanted & {slugify(c.text) for c in root.findall("categories/category") if c.text}:
+            if wanted & ({slugify(c.text) for c in root.findall("categories/category") if c.text} | {slugify(c) for c in cats}):
                 image = pick_fallback(art_id, fb_urls)
         slug = f"{slugify(g('title'))}-{art_id[:8]}"
         body_html = clean_body(root.findtext("body") or "", blocked_hosts, image,
