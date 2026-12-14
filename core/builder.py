@@ -246,7 +246,7 @@ def load_articles(content_dir, site, blocked_hosts, tz, sources_cfg=None):
         show_images = scfg.get("show_images", True)
         image = upgrade_image(g("image")) if show_images else ""
         art_id = root.get("id")
-        if show_images and not image and fb_urls:
+        if not image and fb_urls:
             wanted = {slugify(c) for c in fb_cfg.get("categories", [])}
             if wanted & {slugify(c.text) for c in root.findall("categories/category") if c.text}:
                 image = pick_fallback(art_id, fb_urls)
