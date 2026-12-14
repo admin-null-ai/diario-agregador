@@ -37,7 +37,7 @@
       "enabled": true,
       "fetch_full": true,
       "content_selector": ".entry-content",
-      "remove_selectors": []
+      "remove_selectors": [] , 
       "force_category": "Mendoza"
 
     }
