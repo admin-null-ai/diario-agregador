@@ -10,6 +10,7 @@
     "category_map": {
     "Gobernación": "Mendoza"
   },
+    "ignore_image_patterns": ["alpha-app.tadevel-cdn.com/hostname/"],
    "also_in_categories": [
     {
       "from": ["Política"],
@@ -40,8 +41,8 @@
   },
   "home_count": 24,
   "nav_max": 8,
-  "ignore_categories": ["Títulos", "Gobernación"],
-  "exclude_categories": ["Deportes","Sociedad","Economía","Espectáculos","nvestigaciones y Especiales","Internacional"], 
+  "ignore_categories": ["Títulos"],
+  "exclude_categories": ["Deportes","Sociedad","Economía","Espectáculos","Investigaciones y Especiales","Internacional"],
   "strip_body_links": true,
   "remove_source_credit": true
 }
