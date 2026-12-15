@@ -28,7 +28,7 @@ TIMEOUT = 25
 MIN_BODY_CHARS = 800      # si el feed trae menos texto, se busca la nota completa
 MAX_NEW_FETCHES = 40      # tope de páginas a descargar por ejecución
 MAX_TRIES = 3             # intentos de descarga por nota
-ENRICH_VERSION = 2        # subir este número fuerza a re-procesar notas ya guardadas
+ENRICH_VERSION = 3        # subir este número fuerza a re-procesar notas ya guardadas
 DEFAULT_SELECTORS = [".entry-content", "[itemprop=articleBody]", ".post-body", ".post-content",
                      ".td-post-content", "article"]
 JUNK = ["script", "style", "iframe", "noscript", "form", "button", "nav", "aside",
