@@ -249,6 +249,18 @@ def load_articles(content_dir, site, blocked_hosts, tz, sources_cfg=None):
         if forced:  # todas las notas de esta fuente van a una sola sección
             cats = [forced]
         category = cats[0] if cats else "General"
+        # reglas: una nota de la categoría X con ciertas palabras en el título también se lista en Y
+        also_in = []
+        title_key = f"-{slugify(g('title'), 400)}-"
+        for rule in site.get("also_in_categories", []):
+            src_cats = {slugify(c) for c in rule.get("from", [])}
+            if src_cats and slugify(category) not in src_cats:
+                continue
+            target = rule.get("to", "")
+            if not target or slugify(target) == slugify(category) or target in also_in:
+                continue
+            if any(f"-{slugify(k, 80)}-" in title_key for k in rule.get("keywords", [])):
+                also_in.append(target)
         show_images = scfg.get("show_images", True)
         image = upgrade_image(g("image")) if show_images else ""
         art_id = root.get("id")
@@ -279,6 +291,7 @@ def load_articles(content_dir, site, blocked_hosts, tz, sources_cfg=None):
             "category": category,
             "category_url": f"/categoria/{slugify(category)}/",
             "categories": cats,
+            "also_in": also_in,
             "dt": dt,
             "iso": dt.isoformat(),
             "date_str": date_str(dt),
@@ -352,6 +365,8 @@ def main():
     by_month = defaultdict(list)
     for a in articles:
         by_cat[a["category"]].append(a)
+        for extra in a["also_in"]:  # se lista también en otra sección, sin duplicar la página
+            by_cat[extra].append(a)
         by_month[(a["dt"].year, a["dt"].month)].append(a)
     cats_sorted = sorted(by_cat, key=lambda c: -len(by_cat[c]))
     nav = [{"name": c, "url": f"/categoria/{slugify(c)}/"} for c in cats_sorted[: site.get("nav_max", 8)]]
