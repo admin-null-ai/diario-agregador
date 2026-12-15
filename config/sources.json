@@ -19,7 +19,9 @@
       "enabled": true,
       "fetch_full": true,
       "content_selector": "",
-      "remove_selectors": []
+      "remove_selectors": [],
+      "keep_feed_image": true,
+      "image_skip_patterns": ["alpha-app.tadevel-cdn.com/hostname/"]
     },
      {
       "id": "fuente-03",
