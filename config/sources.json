@@ -4,7 +4,7 @@
   "id": "fuente-01",
   "name": "News Online",
   "url": "https://newsonline.com.ar/feed",
-  "enabled": true,
+  "enabled": false,
   "fetch_full": true,
   "content_selector": ".entry-content",
   "remove_selectors": [],
@@ -40,6 +40,15 @@
       "remove_selectors": [] , 
       "force_category": "Mendoza"
 
+    },
+        {
+      "id": "fuente-05",
+      "name": "El Editor Mendoza",
+      "url": "https://eleditormendoza.com.ar/feed.xml",
+      "enabled": true,
+      "fetch_full": true,
+      "content_selector": "",
+      "remove_selectors": []
     }
   ]
 }
