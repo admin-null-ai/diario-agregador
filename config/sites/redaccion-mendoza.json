@@ -10,6 +10,13 @@
     "category_map": {
     "Gobernación": "Mendoza"
   },
+   "also_in_categories": [
+    {
+      "from": ["Política"],
+      "to": "Mendoza",
+      "keywords": ["Mendoza", "Cornejo", "Petri", "mendocinos", "mendocinas"]
+    }
+  ],
     "fallback_images": {
     "categories": ["Mendoza"],
     "album_url": "https://saul-hernandez31.imgbb.com/",
