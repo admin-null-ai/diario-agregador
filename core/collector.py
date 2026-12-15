@@ -196,11 +196,13 @@ def enrich(source, r):
         print(f"[AVISO] no se pudo leer {r['link']}: {exc}", file=sys.stderr)
         return False
     body, image = extract_page(html, source, r["link"])
+    if image and any(p in image for p in source.get("image_skip_patterns", [])):
+        image = ""  # imagen armada con logo: no la usamos
     if body:
         r["body"] = body
     if image and not r["image"]:
         r["image"] = image
-    elif image and body:
+    elif image and body and not source.get("keep_feed_image"):
         r["image"] = image
     r["hash"] = content_hash(r)
     return bool(body or image)
