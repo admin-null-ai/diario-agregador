@@ -41,14 +41,19 @@
       "force_category": "Mendoza"
 
     },
-        {
+            {
       "id": "fuente-05",
       "name": "El Editor Mendoza",
       "url": "https://eleditormendoza.com.ar/feed.xml",
       "enabled": true,
       "fetch_full": true,
-      "content_selector": "",
-      "remove_selectors": []
+      "content_selector": "[class*='ArticleDetail_body__']",
+      "remove_selectors": [
+        "[class*='ArticleDetail_bodyImage__']",
+        "[class*='ArticleDetail_speechDesktop']",
+        "[class*='ArticleDetail_inBodyWidget']",
+        "button"
+      ]
     }
   ]
 }
