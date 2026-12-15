@@ -34,7 +34,7 @@
   "home_count": 24,
   "nav_max": 8,
   "ignore_categories": ["Títulos", "Gobernación"],
-  "exclude_categories": ["Deportes"],
+  "exclude_categories": ["Deportes,Sociedad, Economía, Espectáculos, Investigaciones y Especiales, Internacional"], 
   "strip_body_links": true,
   "remove_source_credit": true
 }
