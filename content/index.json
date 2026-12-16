@@ -2268,6 +2268,15 @@
    "revision": 1,
    "tries": 0
   },
+  "5412fcba45069c06": {
+   "enriched": false,
+   "ev": 3,
+   "first_seen": "2026-12-16T22:21:39Z",
+   "hash": "df9499294c2a0c1a6c9b4e6ddc255be4e6efadd1",
+   "path": "articles/2026/12/5412fcba45069c06.xml",
+   "revision": 1,
+   "tries": 0
+  },
   "5451eb13380844b8": {
    "enriched": true,
    "ev": 2,
@@ -2627,6 +2636,15 @@
    "path": "articles/2026/12/6207c7d9bfd04116.xml",
    "revision": 1,
    "tries": 1
+  },
+  "62676ca5bf4ec7d8": {
+   "enriched": false,
+   "ev": 3,
+   "first_seen": "2026-12-16T22:21:39Z",
+   "hash": "f60d386689816da393f534fc473b9ed1eaa57482",
+   "path": "articles/2026/12/62676ca5bf4ec7d8.xml",
+   "revision": 1,
+   "tries": 0
   },
   "626f2ea042c2abee": {
    "enriched": false,
@@ -4914,6 +4932,15 @@
    "revision": 1,
    "tries": 0
   },
+  "c52ef09b4f7fe07a": {
+   "enriched": false,
+   "ev": 3,
+   "first_seen": "2026-12-16T22:21:39Z",
+   "hash": "3d667a1dd6bb25a1f35b5da23f54fd5ccb6de0bb",
+   "path": "articles/2026/12/c52ef09b4f7fe07a.xml",
+   "revision": 1,
+   "tries": 0
+  },
   "c599dc14c0cd85de": {
    "enriched": true,
    "ev": 2,
@@ -5949,6 +5976,15 @@
    "revision": 1,
    "tries": 0
   },
+  "f2f254947be828fb": {
+   "enriched": false,
+   "ev": 3,
+   "first_seen": "2026-12-16T22:21:39Z",
+   "hash": "33b9ca3acdc0e1ddd25aa7d0d7e6175f44e255da",
+   "path": "articles/2026/12/f2f254947be828fb.xml",
+   "revision": 1,
+   "tries": 0
+  },
   "f321b6a5d66b101b": {
    "enriched": false,
    "ev": 3,
@@ -6273,6 +6309,15 @@
    "revision": 2,
    "tries": 1
   },
+  "ffa2ef74ab34ff61": {
+   "enriched": false,
+   "ev": 3,
+   "first_seen": "2026-12-16T22:21:39Z",
+   "hash": "502e9bc8c64c1be864a0b9d116756de3240bac13",
+   "path": "articles/2026/12/ffa2ef74ab34ff61.xml",
+   "revision": 1,
+   "tries": 0
+  },
   "ffb5e6cc734ef26a": {
    "enriched": false,
    "ev": 2,
@@ -6403,6 +6448,7 @@
   "2d7b5afd83f991a5fbb6e0e2e2af8613ce8242bb": "c3cafd9e75535086",
   "2d94377ce6708b6ad8de58ae3d869e7e39f02eef": "95f99196806e1023",
   "2eea6b6d9c739cef6dc501b69f63127ad92e6e1d": "03f39f23cfb2baf7",
+  "2f04b4a5969e9b1399783c9546b80fdc0fd16722": "62676ca5bf4ec7d8",
   "2f10d8fd1f258ab94a5e34760741efaa1ff867e2": "cea5b7a397f3c1a0",
   "2f4bb85da7544c2de150d4103edc276d19457d9c": "f0d0662712a63ddd",
   "30348a62b466a86a7b404d535636d87c9cf2baa3": "3698455a167f6bc5",
@@ -6418,6 +6464,7 @@
   "338a3c51d28ddf0274f3cb2f998fb9a88986b17a": "6d55f1258b891bb7",
   "33ea23df80e2b36dad9acc281b87a51ee4fd5157": "81e03aa0a1b7671b",
   "346d3521b37802bb5d51241154aae2cb2c6f7bb2": "301c4130c403da57",
+  "34a908a16d8e50d7dca70c9eef847d7641816a18": "f2f254947be828fb",
   "34dc54597ec9833cd5782ad497ab9c16705786f0": "feda047977f78374",
   "34ed055ae2a412f1bbb7108a8fd890637b119bb8": "b22fe3bf840c3fd5",
   "35283146c838907cd3fc9dddcfbf93a0898ad3a4": "8997701d2d0cb206",
@@ -6466,6 +6513,7 @@
   "42f7b378a5a2c2fd7c55e5496666378062e80563": "00f8d3c5e14d7035",
   "43423c79d8cbd6683072ba4a68c68f369f339e8f": "42aeeaab040b68dd",
   "436364d96896d712edd0defff3561b87f5d65f1b": "ecd6ea4fea54b98c",
+  "438cc37ce6ee18b3ea81682a1518440aedc6d728": "c52ef09b4f7fe07a",
   "441f28eff2a6efc4a3dd386cbb9d4ab0a9945f61": "b02d674c35bba01a",
   "442d7eb5c172403485c1e34f3b0f7f3c9dbc4fbb": "972dc4d39cfb2776",
   "44ee0f6009a7b659d3b76daff8634085c66ed128": "1cbcfa69ad31f556",
@@ -6747,6 +6795,7 @@
   "a1f443292c6cebcf007e1ef7925c91c3f912c54a": "bae181cfd17a77d5",
   "a26b1b79da82f4630b1dbcdc09b447f71bb091fe": "a0dc837af9550a55",
   "a2a7d2f07bdcfb04b2935d80eed8afd94412cc24": "ac7b837ede0df525",
+  "a2d78f1d2adc91fb756a5e1f10d4d70b98f3853a": "5412fcba45069c06",
   "a2f89a292009fceed2c0419bc7031107e687e35f": "206d4f7fd08b1acc",
   "a30b838d35fc9a69322cb58947136eee1737e475": "0c98265e8b885cd9",
   "a4a4439336dbbdf9fc636e788fc16c723cff008e": "529969b9fc541c5b",
@@ -6817,6 +6866,7 @@
   "bfd55267622ae162273a0bedf9a06e95ec8ede94": "2554b83e0f64e6bf",
   "c0221a862442c526fddbf9e314118ff93b440314": "73bdc7c20ae53949",
   "c0e4d0569156e3a04962dfa21105b70a51391a5a": "269e6ddb16f8cdd2",
+  "c10ad99d48b0d9a26f2e664f290960ae862a45c3": "ffa2ef74ab34ff61",
   "c11fb3edbb5d7f83654ee90648334ef36d5701f7": "5ac927a8e0b6623a",
   "c17b89fdada56f6658dd319b8d0e577912ad38af": "c351ad539939f9cd",
   "c1ea54024235a0f4574e752e82f27ded78aae120": "885010da74353815",
