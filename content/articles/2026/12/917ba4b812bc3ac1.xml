@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<article id="917ba4b812bc3ac1" revision="2">
+<article id="917ba4b812bc3ac1" revision="3">
   <guid>https://prensa.mendoza.gob.ar/?p=584081</guid>
   <link>https://prensa.mendoza.gob.ar/cornejo-y-calvente-inauguraron-la-segunda-etapa-de-la-renovacion-integral-de-calle-mitre-en-guaymallen/</link>
   <title>Cornejo y Calvente inauguraron la segunda etapa de la renovación integral de la calle Mitre en Guaymallén</title>
@@ -88,7 +88,7 @@
 
 
 
-&lt;figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-1 is-layout-flex wp-block-gallery-is-layout-flex"&gt;
+&lt;figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-2 is-layout-flex wp-block-gallery-is-layout-flex"&gt;
 &lt;figure class="wp-block-image size-large"&gt;&lt;img alt="" class="wp-image-584085" height="800" src="https://media.mendoza.gob.ar/prensa/uploads/2026/12/SAK09478-1200x800.jpg" width="1200" /&gt;&lt;/figure&gt;
 
 
@@ -159,11 +159,12 @@
   <published>2026-12-18T13:57:19Z</published>
   <updated>2026-12-18T13:57:19Z</updated>
   <first_seen>2026-12-18T14:16:37Z</first_seen>
-  <last_modified>2026-12-18T15:08:38Z</last_modified>
-  <hash>7f08a41789959a117cc13ebb323b594408264d6e</hash>
+  <last_modified>2026-12-18T16:01:39Z</last_modified>
+  <hash>641571324efc15b18b977a86cd6722aa6642d4b5</hash>
   <source>fuente-04</source>
   <categories>
     <category>GOBERNACIÓN</category>
     <category>NOTICIA DESTACADA</category>
+    <category>1</category>
   </categories>
 </article>
