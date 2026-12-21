@@ -6646,9 +6646,9 @@
    "enriched": false,
    "ev": 3,
    "first_seen": "2026-12-20T22:33:07Z",
-   "hash": "01bff16ed22aa038703a418c5aea8b368ce3eba3",
+   "hash": "acc2bd01171e0c4a2b3a6c379754afe8f72997c1",
    "path": "articles/2026/12/9521feb8af5d8881.xml",
-   "revision": 2,
+   "revision": 3,
    "tries": 0
   },
   "9545fd7b868d3ef9": {
@@ -8779,9 +8779,9 @@
    "enriched": false,
    "ev": 3,
    "first_seen": "2026-12-20T03:04:16Z",
-   "hash": "a347da199e6407d4c43b7c3bf703f99a3e940a49",
+   "hash": "e93a1b0d5f5ea8523a550d6e143d8d2337313dc5",
    "path": "articles/2026/12/ca822ae32167d5af.xml",
-   "revision": 3,
+   "revision": 4,
    "tries": 0
   },
   "caa26e48c9ecc07c": {
