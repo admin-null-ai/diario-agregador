@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<article id="473590fc7b50b656" revision="1">
+<article id="473590fc7b50b656" revision="2">
   <guid>https://prensa.mendoza.gob.ar/?p=584839</guid>
   <link>https://prensa.mendoza.gob.ar/centro-civico-de-tunuyan-un-espacio-que-concentra-servicios-de-justicia-gobierno-y-seguridad-para-todo-el-valle-de-uco/</link>
   <title>Centro Cívico de Tunuyán, un espacio que concentra servicios de Justicia, Gobierno y Seguridad para todo el Valle de Uco</title>
@@ -100,7 +100,7 @@
 
 
 
-&lt;figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-1 is-layout-flex wp-block-gallery-is-layout-flex"&gt;
+&lt;figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-3 is-layout-flex wp-block-gallery-is-layout-flex"&gt;
 &lt;figure class="wp-block-image size-large"&gt;&lt;img alt="" class="wp-image-584844" height="798" src="https://media.mendoza.gob.ar/prensa/uploads/2026/12/DSC_8185-1200x798.jpg" width="1200" /&gt;&lt;/figure&gt;
 
 
@@ -142,7 +142,7 @@
 
 
 
-&lt;figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-2 is-layout-flex wp-block-gallery-is-layout-flex"&gt;
+&lt;figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-4 is-layout-flex wp-block-gallery-is-layout-flex"&gt;
 &lt;figure class="wp-block-image size-large"&gt;&lt;img alt="" class="wp-image-584855" height="798" src="https://media.mendoza.gob.ar/prensa/uploads/2026/12/DSC_8031-1200x798.jpg" width="1200" /&gt;&lt;/figure&gt;
 
 
@@ -188,7 +188,7 @@
 
 
 
-&lt;figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-3 is-layout-flex wp-block-gallery-is-layout-flex"&gt;
+&lt;figure class="wp-block-gallery has-nested-images columns-default is-cropped wp-block-gallery-5 is-layout-flex wp-block-gallery-is-layout-flex"&gt;
 &lt;figure class="wp-block-image size-large"&gt;&lt;img alt="" class="wp-image-584867" height="798" src="https://media.mendoza.gob.ar/prensa/uploads/2026/12/DSC_7932-1200x798.jpg" width="1200" /&gt;&lt;/figure&gt;
 
 
@@ -211,11 +211,10 @@
   <published>2026-12-22T17:26:24Z</published>
   <updated>2026-12-22T17:26:24Z</updated>
   <first_seen>2026-12-22T17:33:49Z</first_seen>
-  <last_modified>2026-12-22T17:33:49Z</last_modified>
-  <hash>921a6f1fe31caec75efba7932b028d3ca1b9ff26</hash>
+  <last_modified>2026-12-23T13:49:56Z</last_modified>
+  <hash>0b1868be14dfc0dd111b147e145952d111d11223</hash>
   <source>fuente-04</source>
   <categories>
     <category>GOBERNACIÓN</category>
-    <category>1</category>
   </categories>
 </article>
