@@ -10269,6 +10269,15 @@
    "revision": 1,
    "tries": 0
   },
+  "b7df1e6332be4779": {
+   "enriched": false,
+   "ev": 3,
+   "first_seen": "2026-12-23T04:42:54Z",
+   "hash": "7e04465fd000c2fd90ad94bd1641b049cec530fe",
+   "path": "articles/2026/12/b7df1e6332be4779.xml",
+   "revision": 1,
+   "tries": 0
+  },
   "b82c86e12b1944ed": {
    "enriched": false,
    "ev": 3,
@@ -15098,6 +15107,7 @@
   "92085bfc845d9b63e32bee1692966e03cf707adb": "e6a8d582cb2bcb5d",
   "922a61265bc44abfc30ef1a287aa7ba48e2a0e1a": "0ff9ffdf8befaeea",
   "9230f3f81e5b92f0277e3ad9855461204cf075aa": "b980fefc8687a6ef",
+  "924697a67e96e137f2d786618615deaed75f615b": "b7df1e6332be4779",
   "925bc3f6f1aa7ba91b1452803b4851e5a8acf453": "db61988bdafd4ac6",
   "92673d5c3846c29e9de1c8f473405e950a114d85": "32ab4c58ea2d9d73",
   "92e4ce0177c7ed2e78357424b8321f628f3dadb7": "b1018f60f46c371d",
