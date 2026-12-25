@@ -2160,6 +2160,15 @@
    "revision": 1,
    "tries": 0
   },
+  "211e63dd0e877d66": {
+   "enriched": false,
+   "ev": 3,
+   "first_seen": "2026-12-25T18:03:23Z",
+   "hash": "894e4e2f91eb98d3429332bec2e5c6d169c125a7",
+   "path": "articles/2026/12/211e63dd0e877d66.xml",
+   "revision": 1,
+   "tries": 0
+  },
   "2141d3367bea9e7f": {
    "enriched": false,
    "ev": 3,
@@ -3807,6 +3816,15 @@
    "revision": 1,
    "tries": 0
   },
+  "3a30d68c1703b992": {
+   "enriched": false,
+   "ev": 3,
+   "first_seen": "2026-12-25T18:03:23Z",
+   "hash": "1e680dc37fef11255163b090541a0b05263f5893",
+   "path": "articles/2026/12/3a30d68c1703b992.xml",
+   "revision": 1,
+   "tries": 0
+  },
   "3a63694643a86c3b": {
    "enriched": false,
    "ev": 3,
@@ -4047,6 +4065,15 @@
    "first_seen": "2026-12-16T00:33:15Z",
    "hash": "4dddfa012282724d26be75138c75a51ce3b0a2c7",
    "path": "articles/2026/12/3d0538c900c11291.xml",
+   "revision": 1,
+   "tries": 0
+  },
+  "3d49f95a25ba2746": {
+   "enriched": false,
+   "ev": 3,
+   "first_seen": "2026-12-25T18:03:23Z",
+   "hash": "3016f5a861c4387b38f8aed946d714cab9fa057d",
+   "path": "articles/2026/12/3d49f95a25ba2746.xml",
    "revision": 1,
    "tries": 0
   },
@@ -16964,6 +16991,7 @@
   "212744013323646df08140ff113adb54358ce28e": "d8837534a6646823",
   "2136fc052853cdbba44e46d1427e78219faf9472": "3597298be640d8d6",
   "213f1ca45ca9fe0aeeed5cdc474b64aeb6ac5255": "fd4169756d508935",
+  "2177f30a30e4db6f3c5044eb464dc566c4a101f1": "3a30d68c1703b992",
   "218f75ba73bc6876b89007f8a9c194b1e38e098f": "49604aa827454aca",
   "220f0e5b4347e3db2295df3e02ec492117f62fcc": "e72059c06e272463",
   "22542dadd8f5d77838ad51d9808bff5e54735a6b": "76cf2b2ebd0b0832",
@@ -18060,6 +18088,7 @@
   "b22e5e272257652bf490b46d43eb8028a0231e3a": "4c83c5123d78fae6",
   "b27925555d12fa2adc93d2ee99fee3e7e314d158": "0087e735e78861dc",
   "b27b56d079d1e772c9b2f0a90eb2d14e23ead8db": "6208f382680e9ae1",
+  "b295ee9d10f987e908ad650bfcef9ada947fafa3": "3d49f95a25ba2746",
   "b2b749bcf2f017465d9201d33fd255b01909cfc1": "671fc80b46c14e6a",
   "b2c5e3790a476a84948b2c03baf0b410a7abd9cc": "f0c0ab4d3cfd3607",
   "b2d0409c3bfb9f4c60a1ba29dc7005acfa89fb57": "2fac6a8110de8ab5",
@@ -18601,6 +18630,7 @@
   "ff5625b914e4bbf4e923e01a8cfa5c47b1576d59": "339037feeb87374d",
   "ff8aa77e074565c63667d9b7f9d1467093f3e18f": "ef3cb42425609d15",
   "ffc66fa4f464bce60829ffd860b0499b0bb13455": "4d6ec43f53d9ec71",
+  "ffc9f650698c32c63cb404f30ebd5054cea0a3ae": "211e63dd0e877d66",
   "ffd1eb9e66a48a22555bf4aa6b70ff4d84721a13": "633c1f676c747a67"
  }
 }
