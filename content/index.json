@@ -220,9 +220,9 @@
    "enriched": false,
    "ev": 3,
    "first_seen": "2026-12-26T22:56:51Z",
-   "hash": "dbed4b268167529de36946608a2634cdb3581406",
+   "hash": "01c93913e10d75e030ae32eb8cc64b64edf28c53",
    "path": "articles/2026/12/0247fa685442cd06.xml",
-   "revision": 1,
+   "revision": 2,
    "tries": 0
   },
   "025c4f4cd8a68ea2": {
@@ -7641,6 +7641,15 @@
    "revision": 1,
    "tries": 0
   },
+  "6a7daa5da80efb11": {
+   "enriched": false,
+   "ev": 3,
+   "first_seen": "2026-12-26T23:24:28Z",
+   "hash": "de5c6e3d26da3f5ebe3b1a7268eb96d7bc6ca081",
+   "path": "articles/2026/12/6a7daa5da80efb11.xml",
+   "revision": 1,
+   "tries": 0
+  },
   "6acd78da330d01fd": {
    "enriched": true,
    "ev": 3,
@@ -9143,6 +9152,15 @@
    "path": "articles/2026/12/806df39babe822bd.xml",
    "revision": 1,
    "tries": 1
+  },
+  "807b79d0e333cc68": {
+   "enriched": false,
+   "ev": 3,
+   "first_seen": "2026-12-26T23:24:28Z",
+   "hash": "a214619d663a0b9368f56a67a47d878665b25c92",
+   "path": "articles/2026/12/807b79d0e333cc68.xml",
+   "revision": 1,
+   "tries": 0
   },
   "8090941943467b81": {
    "enriched": false,
@@ -18689,6 +18707,7 @@
   "812abd35374a3d4616da1da4f0bf1b15dbbd4220": "e2177e1dce9db1dd",
   "813f05fd8271d02ffc945bb6f89195506e3d0665": "8e8c73efe4b70d37",
   "8142799343fa69307d40ff549f3ab6d41280b145": "519763ba1f1bcb5d",
+  "81a6934df4888a1b3b2d52e94725f1f32bba711f": "807b79d0e333cc68",
   "81a9c1f9dbc4f1d8db1c3545ef2e85928db9a76a": "b02ea883b295236e",
   "81b113c6b7e5dce188cf0b41947148c4194d4aa3": "0c6fc30048879e71",
   "81bd81e96b91ebf97f6112500e4cc86d5a146d9a": "42e9511c2ec1d503",
@@ -19384,6 +19403,7 @@
   "db9a6c78d1094acdd3df35dfb730add64a31efdc": "cc1027b15d26cc8f",
   "db9c08f42eea1826c695cb04e308e43100e2e218": "13f00370d27404b2",
   "dbaced8722183c8b64c572e6456e0b890b4a0fe4": "82f99fea00b5e87e",
+  "dbb0c77730ce5b55265fb51719dfde32daa7200e": "6a7daa5da80efb11",
   "dbdd52f13e7bb29e71f758c1e519be1d8d824cd8": "0de59458553b56b7",
   "dc21965f19bf7d593fccd57386d100af7796e5b1": "790cebb4323cbdf5",
   "dc2a036ebd8bdb282f94f7a3aa324a14eb06d2bc": "f558c71f1cc29f86",
