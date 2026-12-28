@@ -3825,6 +3825,15 @@
    "revision": 1,
    "tries": 1
   },
+  "319ff3d828a8bd58": {
+   "enriched": true,
+   "ev": 3,
+   "first_seen": "2026-12-28T19:39:41Z",
+   "hash": "56916f713f9d852630f790ce6aa3bc423a99bc4d",
+   "path": "articles/2026/12/319ff3d828a8bd58.xml",
+   "revision": 1,
+   "tries": 1
+  },
   "31a3dccc96a67d5c": {
    "enriched": false,
    "ev": 3,
@@ -10192,9 +10201,9 @@
    "enriched": false,
    "ev": 3,
    "first_seen": "2026-12-28T16:40:40Z",
-   "hash": "b228d9b742debcae13130b8564a3bc08db68f0ed",
+   "hash": "20df37549db47b5741b53875f8dcf13e6e2ee669",
    "path": "articles/2026/12/81c0293a040b5ed2.xml",
-   "revision": 2,
+   "revision": 3,
    "tries": 0
   },
   "81cc969edd388d3a": {
@@ -11492,6 +11501,15 @@
    "path": "articles/2026/12/922bba409ccfc4df.xml",
    "revision": 1,
    "tries": 0
+  },
+  "92311bbf8f1484bc": {
+   "enriched": true,
+   "ev": 3,
+   "first_seen": "2026-12-28T19:39:42Z",
+   "hash": "adb31c58771167d25302a757fea1751617467262",
+   "path": "articles/2026/12/92311bbf8f1484bc.xml",
+   "revision": 1,
+   "tries": 1
   },
   "92457a2108884218": {
    "enriched": false,
@@ -19842,6 +19860,7 @@
   "213f1ca45ca9fe0aeeed5cdc474b64aeb6ac5255": "fd4169756d508935",
   "2177f30a30e4db6f3c5044eb464dc566c4a101f1": "3a30d68c1703b992",
   "218f75ba73bc6876b89007f8a9c194b1e38e098f": "49604aa827454aca",
+  "219a37bd16145417c28133fceff8d89d8ec9c07d": "319ff3d828a8bd58",
   "220f0e5b4347e3db2295df3e02ec492117f62fcc": "e72059c06e272463",
   "221d07e25176e4619ce0698c01565f85c3c438ad": "33fba3373ab50ee7",
   "22542dadd8f5d77838ad51d9808bff5e54735a6b": "76cf2b2ebd0b0832",
@@ -20855,6 +20874,7 @@
   "93975d33c06a2fe35538adfb93776d759dc094ac": "297cb54b9139fc86",
   "939a87739a5da21561c5da61402618a2d92b93f8": "3af15441573f6ba7",
   "93a3bf12728b91490d4484ef1547cfd97a0fd74b": "12e120f1f82f8f75",
+  "93c3a849694d3e723826e9345ecf210ddcad5e33": "92311bbf8f1484bc",
   "940c9279313987f812c249b45d986d65d4814893": "3c83a2b239a7259d",
   "945076b11bb04b14af2f5f1ae519697b5e07b8d7": "e9bee210417a2467",
   "948000f9a965d591523dc611a6650aff87abad7e": "aebe4552e23b5825",
