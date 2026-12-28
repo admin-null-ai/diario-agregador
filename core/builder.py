@@ -214,6 +214,12 @@ def pick_fallback(art_id, urls):
     """Elección 'aleatoria' pero estable: la misma nota conserva la misma imagen en cada generación."""
     return urls[int(hashlib.sha1(art_id.encode("utf-8")).hexdigest()[:8], 16) % len(urls)] if urls else ""
 
+def reemplazar_frases(texto):
+    texto = re.sub(r"Noticias(?:\s|&nbsp;)+Argentinas", "Redacción Mendoza", texto)
+    texto = re.sub(r"NOTICIAS(?:\s|&nbsp;)+ARGENTINAS", "REDACCIÓN MENDOZA", texto)
+    texto = re.sub(r"\(\s*NA\s*\)", "(RM)", texto)
+    texto = re.sub(r"(?<!\w)NA(?=\s*[-–—.]*\s*(?:<br>|</p>|$))", "RM", texto)
+    return texto
 
 def load_articles(content_dir, site, blocked_hosts, tz, sources_cfg=None):
     sources_cfg = sources_cfg or {}
