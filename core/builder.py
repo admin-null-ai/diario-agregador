@@ -275,18 +275,18 @@ def load_articles(content_dir, site, blocked_hosts, tz, sources_cfg=None):
                                drop_images=not show_images)
         summary = g("summary")
         if site.get("remove_source_credit", False):
-            summary = CREDIT_PREFIX_RE.sub("", summary).strip()
+        summary = CREDIT_PREFIX_RE.sub("", summary).strip()
         body_html = reemplazar_frases(body_html)
         summary = reemplazar_frases(summary)
-        "title": reemplazar_frases(g("title").upper() if scfg.get("uppercase_titles") else g("title")),
         plain = lambda h: re.sub(r"[^a-z0-9]+", "", slugify(re.sub(r"<[^>]+>", " ", h), 400))
         lead_key = plain(summary.rstrip("…. "))[:60]
         show_lead = not (lead_key and plain(body_html).startswith(lead_key))
+        title = g("title").upper() if scfg.get("uppercase_titles") else g("title")
         articles.append({
             "id": art_id,
             "show_lead": show_lead,
             "card_summary": scfg.get("card_summary", True),
-            "title": g("title").upper() if scfg.get("uppercase_titles") else g("title"),
+            "title": reemplazar_frases(title),
             "caps": bool(scfg.get("uppercase_titles")),
             "summary": summary,
             "body": body_html,
@@ -300,6 +300,7 @@ def load_articles(content_dir, site, blocked_hosts, tz, sources_cfg=None):
             "date_str": date_str(dt),
             "url": f"/nota/{slug}/",
         })
+
     articles.sort(key=lambda a: a["dt"], reverse=True)
     return articles
 
