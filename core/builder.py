@@ -275,7 +275,7 @@ def load_articles(content_dir, site, blocked_hosts, tz, sources_cfg=None):
                                drop_images=not show_images)
         summary = g("summary")
         if site.get("remove_source_credit", False):
-        summary = CREDIT_PREFIX_RE.sub("", summary).strip()
+            summary = CREDIT_PREFIX_RE.sub("", summary).strip()
         body_html = reemplazar_frases(body_html)
         summary = reemplazar_frases(summary)
         plain = lambda h: re.sub(r"[^a-z0-9]+", "", slugify(re.sub(r"<[^>]+>", " ", h), 400))
