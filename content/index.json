@@ -5548,9 +5548,9 @@
    "enriched": false,
    "ev": 3,
    "first_seen": "2027-01-02T10:58:42Z",
-   "hash": "717079a9f88d3e649cdde8abe9d3bae11efa5785",
+   "hash": "5aba5645730b20a151057e43335bc0ae9b099f54",
    "path": "articles/2027/01/38dce8dc5fe1e094.xml",
-   "revision": 1,
+   "revision": 2,
    "tries": 0
   },
   "390381dab89df114": {
@@ -18837,6 +18837,15 @@
    "revision": 1,
    "tries": 1
   },
+  "c11ffd641b4372f5": {
+   "enriched": false,
+   "ev": 3,
+   "first_seen": "2027-01-02T11:27:53Z",
+   "hash": "fb3e61616b7e542cbf4baa1d288398492146d9d0",
+   "path": "articles/2027/01/c11ffd641b4372f5.xml",
+   "revision": 1,
+   "tries": 0
+  },
   "c1412563d558e104": {
    "enriched": false,
    "ev": 3,
@@ -20553,6 +20562,15 @@
    "first_seen": "2026-12-21T11:15:52Z",
    "hash": "be4a8be80748439b7dcc0ad2cfc7cb4b4dd99042",
    "path": "articles/2026/12/d4052d9cc8510e44.xml",
+   "revision": 1,
+   "tries": 0
+  },
+  "d41df4d52912e14e": {
+   "enriched": false,
+   "ev": 3,
+   "first_seen": "2027-01-02T11:27:53Z",
+   "hash": "36a6d930dbad6c37cc8968362766bc90f2725e5a",
+   "path": "articles/2027/01/d41df4d52912e14e.xml",
    "revision": 1,
    "tries": 0
   },
@@ -23575,9 +23593,9 @@
    "enriched": false,
    "ev": 3,
    "first_seen": "2027-01-02T04:37:49Z",
-   "hash": "d754108d6697f99e8a45ee77de0410b4582bff85",
+   "hash": "d347648c62b21de2d8fc4e5c342997a0eca98547",
    "path": "articles/2027/01/f42ce7ec23f20640.xml",
-   "revision": 1,
+   "revision": 2,
    "tries": 0
   },
   "f4478b9377baf0b3": {
@@ -25967,6 +25985,7 @@
   "752c2f1dd086f3aba96d930650ca19f1320d5722": "45782fd66d3b0729",
   "752e15a5e0f0eb445a8892880783f15c04fb4f71": "849a6d79d4f887f0",
   "755252cbc1d78837dd87bf686a6f41f17bc6479e": "9bc359352225a2e5",
+  "756fb4f58942bde0e04dcf5d5d3a60eee397f1f0": "d41df4d52912e14e",
   "757749519a2e6a377d59195040db250a7333ff24": "15febf7ed82d0307",
   "75873c81119a92127fad6254c29a1347f3aab546": "2f3d8f7a3bdad7ec",
   "7593dda817fade4525ea662d6fe962f3f0e7636b": "7d4e220c13fdbb46",
@@ -27192,6 +27211,7 @@
   "e62e84d0bb8224459b49eaf0ad4152c9b42a571c": "770e26316510ac3f",
   "e6337eee77e43f394bbdac74abb2f2ad80dc0ce7": "5f472352de20b87b",
   "e640c3ca80c74e4c4fa724066fd74fdaa7dcd98d": "b980d4bf4fa4f27f",
+  "e64969411ce4f5a231ec2c3782b87585c357fe43": "c11ffd641b4372f5",
   "e65e484db92418f672ca01e14762abe23500d648": "812f10f5e1fb9c9c",
   "e66c5598fd8c102872ae0e18aa2dac34147e898a": "c42ce8a36df9b962",
   "e6d1c906e98be9a081192a040f3c7d05865d9be9": "98cf6d38ea25c1c0",
